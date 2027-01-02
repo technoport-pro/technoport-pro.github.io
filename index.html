@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechnoPort — калькулятор КП ОВиК, инженерный софт, боты и сайты под ключ</title>
+  <meta name="description" content="Бесплатный калькулятор площади воздуховодов (СП 60.13330), Telegram-бот расчёта КП ОВиК @TechnoPort2575bot, разработка сайтов и программ под ключ, удалённое проектирование ОВиК и услуги ПТО. ИП Аверьянов Ю.В.">
+  <meta name="keywords" content="калькулятор КП ОВиК, расчёт вентиляции, проектирование ОВиК, услуги ПТО, калькулятор воздуховодов, Telegram-бот для бизнеса, разработка сайтов под ключ, TechnoPort">
+  <meta name="robots" content="index, follow">
+  <meta name="yandex-verification" content="e56d349e47bcb0c2" />
+  <meta name="yandex-verification" content="5a802a2c0f0cc7fe" />
+  <meta name="google-site-verification" content="69NjXKEWDBzZ9RkozV_wlIrrVEV1dafh2JA3xtBcF_Q" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://technoport-pro.ru/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="TechnoPort">
+  <meta property="og:title" content="TechnoPort — инженерный софт, AI-боты, сайты под ключ и услуги ОВиК">
+  <meta property="og:description" content="Онлайн-калькулятор воздуховодов, изоляции и труб, Telegram-бот расчёта КП ОВиК за 30 секунд и разработка программ под ключ.">
+  <meta property="og:url" content="https://technoport-pro.ru/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TechnoPort — инженерный софт, AI-боты и услуги ОВиК">
+  <meta name="twitter:description" content="Бесплатные калькуляторы ОВиК, бот расчёта КП @TechnoPort2575bot и разработка сайтов под ключ.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "TechnoPort — климатические системы",
+          "legalName": "ИП Аверьянов Юрий Владимирович",
+          "url": "https://technoport-pro.ru/",
+          "telephone": "+7-952-873-91-80",
+          "email": "ventstil@bk.ru",
+          "sameAs": [
+            "https://t.me/TechnoPort2575bot",
+            "https://t.me/ZOV00752"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "TechnoPort — Telegram-бот калькулятор КП ОВиК (@TechnoPort2575bot)",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Telegram (iOS, Android, Windows, macOS)",
+          "url": "https://t.me/TechnoPort2575bot",
+          "description": "Пошаговый расчёт вентиляции и кондиционирования, подбор реального оборудования по 9 брендам, выдача A4 PDF-КП, Excel-спецификации и PDF-счетов заказчику.",
+          "offers": {
+            "@type": "Offer",
+            "price": "1990",
+            "priceCurrency": "RUB"
+          }
+        }
+      ]
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=15">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115817422', 'ym');
+
+    ym(115817422, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115817422" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">TP</span>
+        <span>TechnoPort</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">О нас <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="#about-history">История создания</a>
+            <a href="#about-achievements">Наши достижения</a>
+            <a href="#about-team">Наша команда</a>
+            <a href="article-ovik-errors.html">Статья в СМИ</a>
+            <div class="nav-sep"></div>
+            <a href="#contact">Наши контакты</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">Инженерные программы <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="#products">🤖 Telegram-бот КП ОВиК</a>
+            <a href="calculators.html">📐 Калькулятор воздуховодов м²</a>
+            <a href="reestr-vk.html">🗂 Реестр ВК / ИД онлайн</a>
+            <div class="nav-sep"></div>
+            <a href="conditioning.html">❄️ Подбор кондиционирования (РРЦ)</a>
+            <a href="ventilation.html">💨 Подбор вентиляции и ПВУ (РРЦ)</a>
+            <a href="#products">📄 Редактор документации ОВиК / ПТО</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">Монтаж <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="montazh.html?dir=ventilation#order">💨 Монтаж вентиляции и ПВУ</a>
+            <a href="montazh.html?dir=conditioning#order">❄️ Монтаж кондиционирования</a>
+            <a href="montazh.html?dir=heating#order">🔥 Монтаж отопления</a>
+            <div class="nav-sep"></div>
+            <a href="montazh.html">📋 Поставка и монтаж под ключ (опросник)</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">Нормативы <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="normatives.html#norm-vent">💨 Вентиляция (СП 60 / СП 7)</a>
+            <a href="normatives.html#norm-ac">❄️ Кондиционирование (ГОСТ 30494)</a>
+            <a href="normatives.html#norm-heat">🔥 Отопление (СП 60 / СП 50)</a>
+            <a href="normatives.html#norm-build">🏗 Общестрой — сжато (СП 48 / 71 / 73)</a>
+            <div class="nav-sep"></div>
+            <a href="normatives.html#docs">📚 Полный список СП / ГОСТ</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">ПТО и ОВиК <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="#pto">Услуги ПТО, проект и комплектация</a>
+            <a href="conditioning.html">Кондиционирование под ключ</a>
+            <a href="ventilation.html">Вентиляция и ПВУ под ключ</a>
+          </div>
+        </div>
+        <a href="#investor">Инвестор</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-contact-btn" href="#contact">Контакты</a>
+        <button class="account-btn" type="button" id="tp-account-btn" title="Быстрый вход или регистрация без пароля">👤 Войти / Регистрация</button>
+        <a class="btn btn-primary btn-sm" href="https://t.me/TechnoPort2575bot" target="_blank" rel="noopener">
+          🤖 Бот КП
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="promo-pill">
+          🎁 3 первых расчёта КП в @TechnoPort2575bot — бесплатно · далее 1 990 ₽/мес (Мир / СБП / SberPay, чек 54-ФЗ)
+        </div>
+        <h1>Инженерный софт, AI-боты и сайты под ключ</h1>
+        <p class="hero-sub">
+          Команда опытных специалистов с многолетним практическим стажем по своим направлениям: инженеры ОВиК, проектировщики ПТО, IT-разработчики и дизайнеры. Создаём рабочие программы, Telegram-ботов, сайты под ключ и выполняем инженерные расчёты официально по договору (ИП, УСН 6%, без НДС).
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-emerald" href="https://t.me/TechnoPort2575bot" target="_blank" rel="noopener">
+            🤖 Попробовать бота бесплатно
+          </a>
+          <a class="btn btn-outline-light" href="#contact">
+            💬 Обсудить свой проект
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">Команда</div>
+            <div class="stat-label">ОВиК, IT-разработка и дизайн</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">30 сек</div>
+            <div class="stat-label">на готовое PDF-КП</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">9 брендов</div>
+            <div class="stat-label">в реальном каталоге</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">ИП УСН 6%</div>
+            <div class="stat-label">договор, безнал, счета</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <h3>Что уже можно сделать прямо сейчас</h3>
+        <ul class="hero-list">
+          <li><span class="dot">✓</span><span>Рассчитать вентиляцию или кондиционирование и забрать <strong>PDF-КП + Excel</strong> за 30 секунд.</span></li>
+          <li><span class="dot">✓</span><span>Выставить заказчику <strong>PDF-счёт на аванс 50% / 70% / 100%</strong> без закупки и маржи внутри.</span></li>
+          <li><span class="dot">✓</span><span>Заказать <strong>копию бота, сайт с калькулятором или полезную программу</strong> под вашу нишу.</span></li>
+          <li><span class="dot">✓</span><span>Передать на удалённый аутсорс <strong>проект ОВиК, расчёт КП или оформление бланков ИД / ПТО</strong>.</span></li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#calculator">
+          Открыть живой демо-калькулятор ↓
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Catalog RRC -->
+  <section class="section section-alt" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Оборудование и монтаж под ключ · Официальные РРЦ</span>
+        <h2>Подбор, поставка и монтаж ОВиК по всей России</h2>
+        <p>Выберите направление: интерактивный подбор по площади или расходу воздуха, актуальные РРЦ от ведущих брендов и расчёт сметы монтажа.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card card-featured">
+          <span class="badge badge-live">● Новый каталог РРЦ</span>
+          <h3>Кондиционирование под ключ</h3>
+          <p>Сплит-системы, кассетные и канальные комплекты: Ballu, Midea, Hisense, Haier + ещё 12 брендов под заказ (Lessar, Daikin, Mitsubishi, MDV, Toshiba, Gree и др.).</p>
+          <ul class="feature-list">
+            <li>Онлайн-квиз подбора мощности (кВт) по площади и типу помещения;</li>
+            <li>Фильтры по типу, сегменту и бренду — официальные РРЦ;</li>
+            <li>Прозрачная таблица базового монтажа (07–24 типоразмеры).</li>
+          </ul>
+          <div class="card-footer">
+            <a class="btn btn-primary btn-block" href="conditioning.html">Выбрать кондиционер →</a>
+          </div>
+        </article>
+        <article class="card card-featured">
+          <span class="badge badge-live">● Новый каталог РРЦ</span>
+          <h3>Вентиляция и ПВУ с рекуперацией</h3>
+          <p>Приточно-вытяжные установки, приточки и вентиляторы: Turkov, Breezart, Ровен, Shuft, Royal Clima + ещё 12 брендов (Веза, NED, Korf, Systemair, VKT и др.), воздуховоды и крепёж.</p>
+          <ul class="feature-list">
+            <li>Инженерный расчёт воздухообмена (м³/ч) по СП 60.13330;</li>
+            <li>Официальные РРЦ, комплектация объекта, монтаж и ПТО;</li>
+            <li>Связка с калькулятором воздуховодов м² и Реестром ВК.</li>
+          </ul>
+          <div class="card-footer">
+            <a class="btn btn-emerald btn-block" href="ventilation.html">Подобрать вентиляцию →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Готовые программы и боты</span>
+        <h2>Инструменты, которые экономят часы инженерам и продажам</h2>
+        <p>Запускаем собственные прикладные решения на стыке инженерии и автоматизации. Готовым ботом можно пользоваться уже сегодня.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card card-featured">
+          <span class="badge badge-live">● Работает сейчас</span>
+          <h3>Telegram-бот калькулятор КП ОВиК</h3>
+          <p><code>@TechnoPort2575bot</code> — пошаговый подбор вентиляции и кондиционирования, реальные цены, выдача A4 PDF-КП, Excel-спецификации и PDF-счетов заказчику.</p>
+          <ul class="feature-list">
+            <li>9 брендов: Ровен, Shuft, Royal Clima, Breezart, Turkov, Ballu, Midea, Hisense, Haier;</li>
+            <li>Приватный расчёт скидки дилера и маржи (не попадает в файлы клиенту);</li>
+            <li>Счёт заказчику на аванс 50% / 70% / 100% в формате PDF;</li>
+            <li>Диалог после КП («дорого / без монтажа / сменить бренд»).</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">Сейчас 0 ₽ <small>базовый тариф 1 990 ₽/мес · копия под бренд 25 000 ₽</small></div>
+            <a class="btn btn-emerald btn-block" href="https://t.me/TechnoPort2575bot" target="_blank" rel="noopener">
+              Запустить @TechnoPort2575bot
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-soon">● В разработке · Предзаказ</span>
+          <h3>Редактор документации ОВиК и бланков ИД / ПТО</h3>
+          <p>Удобное рабочее пространство для оформления бланков паспортов вентсистем, реестров ИД и ведомостей по фактическим замерам и данным пользователя с экспортом в PDF и Excel.</p>
+          <ul class="feature-list">
+            <li>Единые аккуратные бланки и автоподстановка реквизитов объекта;</li>
+            <li>Загрузка изображения / логотипа компании для оформления титульного листа;</li>
+            <li>Экспорт готовых форм для печати A4 (PDF) и редактирования (Excel).</li>
+          </ul>
+          <div class="legal-note">
+            Инструмент предназначен исключительно для оформления шаблонов и документации. Достоверность фактических замеров и подписание документов находятся в зоне ответственности исполнителя.
+          </div>
+          <div class="card-footer">
+            <div class="price">от 4 900 ₽ <small>ранний доступ / предзаказ</small></div>
+            <button class="btn btn-outline btn-block" type="button" data-topic="Предзаказ: Редактор документации ОВиК и бланков ИД / ПТО">
+              Забронировать ранний доступ
+            </button>
+          </div>
+        </article>
+
+        <article class="card card-featured">
+          <span class="badge badge-live">● Работает сейчас</span>
+          <h3>Калькулятор воздуховодов, изоляции и труб</h3>
+          <p>Онлайн-калькулятор для сметчиков и монтажников ОВиК: прямые и фасонные части, толщина стали по СП 60.13330, теплоизоляция, огнезащита EI 30–180, трубы и подбор сечений.</p>
+          <ul class="feature-list">
+            <li>Аккуратные вкладки: прямоугольный, круглый, теплоизоляция, огнезащита, трубы;</li>
+            <li>Итоговая площадь (м²), масса металла (кг), листы 1250×2500, клей и шпильки;</li>
+            <li>Сводная спецификация объекта с выгрузкой в Excel (CSV) и печать / PDF.</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">Бесплатно <small>расчёт без регистрации · Excel / КП PDF за 1 клик</small></div>
+            <a class="btn btn-emerald btn-block" href="calculators.html">
+              Открыть инженерный калькулятор →
+            </a>
+            <a class="btn btn-outline btn-block btn-sm" href="normatives.html" style="margin-top:8px;">
+              📚 Справочник нормативов СП 60 / СП 7
+            </a>
+          </div>
+        </article>
+
+        <article class="card card-featured">
+          <span class="badge badge-live">● Работает сейчас</span>
+          <h3>Реестр ВК / ИД онлайн</h3>
+          <p>Бесплатная опись PDF прямо в браузере без отправки файлов на сервер: подсчёт страниц, поиск точных дубликатов SHA-1, разбор ГОСТ / ТУ / СП, номеров и дат + выгрузка в Excel и A4 PDF.</p>
+          <ul class="feature-list">
+            <li>100% локально на вашем ПК — коммерческие сканы никуда не уходят;</li>
+            <li>Автоопределение типа документа (АВК, сертификат, паспорт, АОСР, схема);</li>
+            <li>PRO-версия для Windows с локальным OCR сканов — от 9 900 ₽.</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">Бесплатно <small>веб-версия · PRO с OCR от 9 900 ₽</small></div>
+            <a class="btn btn-emerald btn-block" href="reestr-vk.html">
+              Открыть Реестр ВК / ИД онлайн →
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-custom">● Под ключ за 3–7 дней</span>
+          <h3>Бот-калькулятор КП под любую нишу бизнеса</h3>
+          <p>Адаптируем наш готовый движок под ваш прайс CSV и ваш бренд: окна, потолки, ремонт, кровля, заборы, мебель, строительство, автосервис.</p>
+          <ul class="feature-list">
+            <li>Пошаговый опрос клиента и авторасчёт цены с вашей маржой;</li>
+            <li>Выдача PDF-КП, счёта на аванс/100% и сбор заявок прямо в Telegram;</li>
+            <li>Приём оплаты через ЮKassa (онлайн-чеки 54-ФЗ) и автоворонка дожима.</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">от 25 000 ₽ <small>разово, с передачей на ваш сервер</small></div>
+            <button class="btn btn-primary btn-block" type="button" data-topic="Бот-калькулятор КП под ключ под мою нишу">
+              Заказать бота под свою нишу
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Calculator -->
+  <section class="section section-alt" id="calculator">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Живое демо</span>
+        <h2>Интерактивный калькулятор бюджета ОВиК</h2>
+        <p>Посчитайте ориентир вентиляции или кондиционирования прямо сейчас. Точно такой же калькулятор мы можем встроить на ваш сайт или в Telegram-бот.</p>
+      </div>
+
+      <div class="calc-wrap">
+        <div class="calc-fields">
+          <div class="field">
+            <label for="calc-object">Тип объекта</label>
+            <select id="calc-object">
+              <option value="office">Офис</option>
+              <option value="cafe">Кафе / ресторан</option>
+              <option value="apartment">Квартира / дом</option>
+              <option value="retail">Магазин / салон</option>
+              <option value="warehouse">Склад / производство</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="calc-system">Тип системы</label>
+            <select id="calc-system">
+              <option value="supply_exhaust">Приточно-вытяжная</option>
+              <option value="supply">Только приток</option>
+              <option value="exhaust">Только вытяжка</option>
+              <option value="ac">Кондиционирование</option>
+            </select>
+          </div>
+
+          <div class="field field-full">
+            <label for="calc-area">Площадь помещения, м²</label>
+            <div class="range-row">
+              <input id="calc-area-range" type="range" min="20" max="2000" step="10" value="150">
+              <input id="calc-area" type="number" min="10" max="50000" value="150">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="calc-height">Высота потолков, м</label>
+            <select id="calc-height">
+              <option value="2.7">2.7 м</option>
+              <option value="3.0" selected>3.0 м</option>
+              <option value="3.5">3.5 м</option>
+              <option value="4.5">4.5 м</option>
+              <option value="6.0">6.0 м</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="calc-people">Количество людей</label>
+            <input id="calc-people" type="number" min="1" max="500" value="20">
+          </div>
+
+          <div class="field field-full">
+            <label for="calc-tier">Класс оборудования</label>
+            <select id="calc-tier">
+              <option value="economy">Эконом</option>
+              <option value="standard" selected>Стандарт</option>
+              <option value="premium">Премиум</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <h3>Предварительный расчёт</h3>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Воздухообмен</div>
+              <div class="kpi-val" id="kpi-airflow">1 200 м³/ч</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Холод / Нагрев</div>
+              <div class="kpi-val" id="kpi-power">18.9 / 10.2 кВт</div>
+            </div>
+            <div class="kpi-box kpi-box-accent">
+              <div class="kpi-label">Ориентир бюджета (оборудование + монтаж)</div>
+              <div class="kpi-val" id="kpi-total">—</div>
+              <div class="kpi-label" id="kpi-range">Вилка (±12%): —</div>
+            </div>
+          </div>
+          <p class="brands-note" id="calc-brands">Бренды для подбора: Ровен, Shuft, Royal Clima, Breezart, Turkov.</p>
+          <a class="btn btn-emerald btn-block" href="https://t.me/TechnoPort2575bot" target="_blank" rel="noopener">
+            📄 Получить подробное PDF-КП и счёт в боте
+          </a>
+          <button class="btn btn-outline-light btn-block" type="button" data-topic="Сайт с интерактивным калькулятором под ключ">
+            ⚙️ Встроить такой калькулятор на свой сайт
+          </button>
+          <p class="calc-disclaimer">Расчёт носит ориентировочный характер и не заменяет рабочую проектную документацию.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Development Turnkey -->
+  <section class="section" id="dev">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Разработка под ключ</span>
+        <h2>Сайты, боты и прикладные программы для вашего бизнеса</h2>
+        <p>Быстро собираем рабочие цифровые инструменты без лишней бюрократии и раздутых студийных чеков — сразу с приёмом заявок и оплатой.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge badge-custom">3–5 дней</span>
+          <h3>Сайты и лендинги под ключ</h3>
+          <p>Продающие страницы под поиск, Яндекс.Директ и рассылки — быстрые, адаптивные, с интерактивным калькулятором и заявками в Telegram.</p>
+          <ul class="feature-list">
+            <li>Современная адаптивная вёрстка без тяжёлых конструкторов;</li>
+            <li>Форма заявки, страница оферты и политики ПДн (152-ФЗ);</li>
+            <li>Помощь с доменом, HTTPS и выкладкой на ваш сервер.</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">от 25 000 ₽</div>
+            <button class="btn btn-primary btn-block" type="button" data-topic="Создание сайта / лендинга под ключ">
+              Заказать сайт
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-custom">3–7 дней</span>
+          <h3>Telegram-боты для продаж и КП</h3>
+          <p>Бот-менеджер 24/7: опрашивает клиента, считает смету, генерирует PDF-документы, выставляет счета и принимает онлайн-оплату.</p>
+          <ul class="feature-list">
+            <li>Интеграция с ЮKassa (карты «Мир», СБП, онлайн-чеки 54-ФЗ);</li>
+            <li>База заявок, уведомления владельцу и автоворонка напоминаний;</li>
+            <li>Подключение прайса из CSV/Excel и расчёт внутренней маржи.</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">от 25 000 ₽</div>
+            <button class="btn btn-primary btn-block" type="button" data-topic="Разработка Telegram-бота под ключ">
+              Заказать бота
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-custom">5–10 дней</span>
+          <h3>Полезные программы и редакторы на заказ</h3>
+          <p>Ускоряем рутину отдела продаж, сметчиков и ПТО: автоматизация расчётов, таблиц, отчётов, парсеров и бланков документов.</p>
+          <ul class="feature-list">
+            <li>Удобные веб-редакторы и десктоп/Python-утилиты;</li>
+            <li>Импорт и выгрузка Excel (CSV/XLSX), HTML и A4 PDF;</li>
+            <li>Обучение, документация и передача исходного кода.</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">от 30 000 ₽</div>
+            <button class="btn btn-primary btn-block" type="button" data-topic="Создание программы / автоматизации под ключ">
+              Обсудить программу
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About TechnoPort -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">О компании TechnoPort</span>
+        <h2>Инженерная практика и собственные IT-инструменты под одной крышей</h2>
+        <p>Объединяем опыт реальных объектов ОВиК, работу с ПТО и разработку прикладных программ, чтобы закрывать задачи быстрее, точнее и прозрачнее по всей России.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="card" id="about-history">
+          <span class="badge badge-live">● История создания</span>
+          <h3>Из реальных строек — в цифровую платформу</h3>
+          <p>TechnoPort вырос из многолетней практики проектирования, монтажа и ведения исполнительной документации на объектах вентиляции и кондиционирования.</p>
+          <p>На каждом объекте инженеры тратили часы на однотипный расчёт площадей воздуховодов, ручную сборку КП и разбор сотен PDF-сертификатов. Так появились собственные калькуляторы, бот КП и Реестр ВК, которыми сегодня бесплатно пользуются специалисты по всей стране.</p>
+        </article>
+
+        <article class="card" id="about-achievements">
+          <span class="badge badge-custom">● Наши достижения</span>
+          <h3>Что уже запущено и работает</h3>
+          <ul class="feature-list">
+            <li>Telegram-бот <code>@TechnoPort2575bot</code>: подбор оборудования, A4 PDF-КП, Excel и счёт за 30 секунд;</li>
+            <li>Бесплатный калькулятор воздуховодов м², изоляции, огнезащиты EI и труб (6 вкладок по СП 60);</li>
+            <li>Браузерный «Реестр ВК / ИД онлайн» (SHA-1 поиск дублей, локальная работа без сервера) + PRO-версия с OCR (проверена на базе 422 документов);</li>
+            <li>Каталог оборудования по официальным РРЦ и партнёрская работа с 34 поставщиками и 31 брендом ОВиК;</li>
+            <li>Опубликованные практические разборы реальных узлов и ошибок ОВиК в профильной прессе.</li>
+          </ul>
+        </article>
+
+        <article class="card" id="about-team">
+          <span class="badge badge-soon">● Наша команда</span>
+          <h3>Профильные специалисты по направлениям</h3>
+          <ul class="feature-list">
+            <li><strong>Инженеры ОВиК:</strong> расчёты воздухообмена, подбор оборудования, рабочая документация стадия «Р»;</li>
+            <li><strong>ПТО и комплектация:</strong> входной контроль, реестры ИД, акты, паспортизация, подбор поставщиков по РФ;</li>
+            <li><strong>IT-разработка и дизайн:</strong> Telegram-боты, веб-калькуляторы, сайты под ключ и автоматизация расчётов.</li>
+          </ul>
+          <p style="font-size:13.5px; color:var(--muted); margin-top:10px;">Работаем официально по договору: ИП Аверьянов Юрий Владимирович (УСН 6%, без НДС, ИНН 230216748594).</p>
+        </article>
+      </div>
+
+      <div class="about-kpi-row">
+        <div class="about-kpi">
+          <strong>31 бренд</strong>
+          <span>вентиляции и кондиционирования</span>
+        </div>
+        <div class="about-kpi">
+          <strong>34 поставщика</strong>
+          <span>в прямой B2B-сети по РФ</span>
+        </div>
+        <div class="about-kpi">
+          <strong>422 док.</strong>
+          <span>успешный тест Реестр ВК PRO</span>
+        </div>
+        <div class="about-kpi">
+          <strong>0 ₽</strong>
+          <span>за базовые онлайн-инструменты</span>
+        </div>
+      </div>
+
+      <div class="about-links">
+        <a class="btn btn-outline btn-sm" href="article-ovik-errors.html">📰 Читать статью в СМИ (ошибки ОВиК)</a>
+        <a class="btn btn-primary btn-sm" href="#contact">📞 Связаться с командой</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering HVAC & PTO -->
+  <section class="section section-alt" id="pto">
+    <span id="engineering"></span>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">ПТО и инженерный аутсорс ОВиК</span>
+        <h2>Услуги ПТО, проектирование ОВиК, расчёт КП и комплектация</h2>
+        <p>Помогаем монтажным компаниям, строителям коммерческих помещений и дизайн-студиям закрывать инженерный раздел, исполнительную документацию и снабжение удалённо по договору ИП по всей России.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Быстрый расчёт КП</h3>
+          <p>Подбор реального оборудования (Ровен, Shuft, Breezart, Turkov, Haier и др.), аналоги и смета за 12–24 часа.</p>
+          <div class="card-footer">
+            <div class="price">от 3 000 ₽ <small>за объект</small></div>
+            <button class="btn btn-outline btn-sm btn-block" type="button" data-topic="Удалённый расчёт КП ОВиК">Заказать КП</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Проектирование ОВиК</h3>
+          <p>Рабочая документация стадия «Р»: расчёты, планы, аксонометрия и спецификация для офисов, кафе, магазинов, домов.</p>
+          <div class="card-footer">
+            <div class="price">90–150 ₽/м² <small>мин. 25 000 ₽</small></div>
+            <button class="btn btn-outline btn-sm btn-block" type="button" data-topic="Проектирование ОВиК (стадия Р)">Заказать проект</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Оформление ИД / ПТО</h3>
+          <p>Комплект исполнительной документации: реестры, АОСР, исполнительные схемы, сертификаты по вашим данным.</p>
+          <div class="card-footer">
+            <div class="price">от 30 000 ₽ <small>за комплект</small></div>
+            <button class="btn btn-outline btn-sm btn-block" type="button" data-topic="Оформление ИД / ПТО">Заказать ПТО</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Паспортизация вентиляции</h3>
+          <p>Оформление паспортов вентсистем по предоставленным фактическим замерам и данным пусконаладки.</p>
+          <div class="card-footer">
+            <div class="price">от 15 000 ₽ <small>за установку</small></div>
+            <button class="btn btn-outline btn-sm btn-block" type="button" data-topic="Оформление паспортов вентиляции по фактическим замерам">Оставить заявку</button>
+          </div>
+        </article>
+
+        <article class="card card-featured">
+          <h3>Подбор поставщиков и комплектация ОВиК</h3>
+          <p>Работаем по всей России: 31 бренд вентиляции и кондиционирования, воздуховоды, медная труба, крепёж и расходные материалы — подбор дилерских предложений без собственной оборотки.</p>
+          <div class="card-footer">
+            <div class="price">Под запрос <small>агентская схема / под объект</small></div>
+            <button class="btn btn-emerald btn-sm btn-block" type="button" data-topic="Подбор поставщиков и комплектация объекта ОВиК">Подобрать поставщиков</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investor -->
+  <section class="section" id="investor">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Инвестиции и стратегическое партнёрство</span>
+        <h2>Масштабируем рабочую инженерную платформу и поставки ОВиК по всей России</h2>
+        <p>Рынок вентиляции, кондиционирования и ПТО в РФ сильно фрагментирован: большинство монтажных компаний и отделов снабжения до сих пор считают КП и реестры ИД вручную. TechnoPort уже объединил готовые IT-продукты, официальную приёмку платежей и прямую дилерскую сеть — сейчас мы открыты к инвестициям и партнёрству для кратного роста.</p>
+      </div>
+
+      <div class="inv-metrics">
+        <div class="inv-metric">
+          <strong>Готовый продукт</strong>
+          <span>Сайт <code>technoport-pro.ru</code>, бот КП, калькуляторы СП 60, Реестр ВК онлайн и PRO уже запущены — риск раннего стартапа снят.</span>
+        </div>
+        <div class="inv-metric">
+          <strong>4 потока выручки</strong>
+          <span>SaaS-подписки на софт, заказные боты/сайты, дилерские поставки и монтаж ОВиК, удалённые услуги ПТО / ИД.</span>
+        </div>
+        <div class="inv-metric">
+          <strong>Белая юрбаза</strong>
+          <span>ИП (УСН 6%, без НДС), расчётный счёт в ООО «ОЗОН Банк», эквайринг ЮKassa с чеками 54-ФЗ и счета для ООО/ИП.</span>
+        </div>
+        <div class="inv-metric">
+          <strong>Масштаб — вся РФ</strong>
+          <span>Цифровые сервисы, удалённый ПТО и дилерские отгрузки работают без привязки к одному городу или складу.</span>
+        </div>
+      </div>
+
+      <div class="inv-roadmap">
+        <div class="inv-stage">
+          <div class="inv-stage-num">Направление 1 · Трафик и продажи</div>
+          <h3>Запуск системного привлечения B2B</h3>
+          <p>Масштабирование поисковой оптимизации и рекламных кампаний на <code>technoport-pro.ru</code> по горячим запросам «кондиционер с монтажом», «ПВУ под ключ», «ПТО удалённо» и «калькулятор воздуховодов», плюс отдел исходящих B2B-продаж.</p>
+        </div>
+        <div class="inv-stage">
+          <div class="inv-stage-num">Направление 2 · IT и SaaS-платформа</div>
+          <h3>Облачный кабинет ПТО и ИД</h3>
+          <p>Развитие линейки PRO-продуктов: облачный «Реестр ВК PRO» с OCR и совместной работой инженеров, автоматический импорт актуальных РРЦ от 34+ поставщиков в расчётный модуль и подписки для проектных и монтажных компаний.</p>
+        </div>
+        <div class="inv-stage">
+          <div class="inv-stage-num">Направление 3 · Комплектация объектов</div>
+          <h3>Рост дилерского оборота</h3>
+          <p>Участие в оборотных сделках комплектации коммерческих и частных объектов оборудованием, воздуховодами и расходкой по всей России — переход на повышенные объёмные уровни у официальных дистрибьюторов.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="badge badge-live">● Вариант 1</span>
+          <h3>Долевое партнёрство</h3>
+          <p>Участие в капитале и развитии IT/SaaS-направления TechnoPort: масштабирование платформы, выпуск облачных тарифов и рост регулярной подписной выручки (MRR).</p>
+          <ul class="feature-list">
+            <li>Прозрачная отчётность по продуктам и заявкам;</li>
+            <li>Фокус на высокомаржинальный софт и B2B-подписки;</li>
+            <li>Условия и доля обсуждаются индивидуально.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-custom">● Вариант 2</span>
+          <h3>Проектное финансирование</h3>
+          <p>Целевое финансирование под конкретные направления: маркетинговые связки с измеримой окупаемостью или исполнение подтверждённых договоров комплектации ОВиК.</p>
+          <ul class="feature-list">
+            <li>Официальный договор и безналичный расчёт;</li>
+            <li>Чёткие сроки, этапы и привязка к результату;</li>
+            <li>Минимальная зависимость от долгих строек.</li>
+          </ul>
+        </article>
+
+        <article class="card card-featured">
+          <span class="badge badge-soon">● Вариант 3</span>
+          <h3>Отраслевое партнёрство</h3>
+          <p>Совместная работа с производителями, дистрибьюторами, монтажными компаниями и проектными бюро: интеграция ваших линеек РРЦ в калькулятор, бот КП и продающий сайт.</p>
+          <ul class="feature-list">
+            <li>Прямой приток целевых инженеров и заказчиков;</li>
+            <li>Автоматизированный подбор вашего оборудования;</li>
+            <li>Быстрая публикация и кросс-продажи по всей РФ.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="inv-cta-band">
+        <div>
+          <h3>Готовы обсудить цифры, план развития и формат участия</h3>
+          <p>Направим подробный обзор продуктов, текущую воронку, список поставщиков и план роста — без лишней воды, на понятных инженерных и финансовых показателях.</p>
+        </div>
+        <div class="inv-cta-actions">
+          <button class="btn btn-emerald" type="button" data-topic="Инвестиции и партнёрство с TechnoPort">
+            📩 Запросить презентацию и условия
+          </button>
+          <a class="btn btn-outline-light" href="https://t.me/ZOV00752" target="_blank" rel="noopener">
+            ✈️ Обсудить в Telegram (@ZOV00752)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process & Contact -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Как работаем</span>
+        <h2>Прозрачно, официально и по договору ИП</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Заявка и ТЗ</h4>
+          <p>Присылаете задачу, план или пример расчёта в Telegram или через форму ниже.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Оценка за 15–30 минут</h4>
+          <p>Фиксируем стоимость, срок, состав файлов и условия по договору / счёту-оферте.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Разработка и показ</h4>
+          <p>Показываем рабочее демо, проверяете логику, тексты, расчёты и удобство.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>Сдача и поддержка</h4>
+          <p>Передаём готовые файлы/код, помогаем с запуском и выдаём закрывающие документы.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <h3>Оценить проект или оставить предзаказ</h3>
+          <form class="contact-form" id="lead-form">
+            <div class="field">
+              <label for="lead-topic">Что вас интересует</label>
+              <select id="lead-topic">
+                <option>Создание сайта / лендинга под ключ</option>
+                <option>Разработка Telegram-бота под ключ</option>
+                <option>Бот-калькулятор КП под ключ под мою нишу</option>
+                <option>Создание программы / автоматизации под ключ</option>
+                <option>Сайт с интерактивным калькулятором под ключ</option>
+                <option>Предзаказ: Редактор документации ОВиК и бланков ИД / ПТО</option>
+                <option>TechnoPort Реестр ВК PRO (OCR сканов)</option>
+                <option>Подбор поставщиков и комплектация объекта ОВиК</option>
+                <option>Инвестиции и партнёрство с TechnoPort</option>
+                <option>Предзаказ: Калькулятор воздуховодов и расхода оцинковки</option>
+                <option>Удалённый расчёт КП ОВиК</option>
+                <option>Проектирование ОВиК (стадия Р)</option>
+                <option>Оформление ИД / ПТО</option>
+                <option>Оформление паспортов вентиляции по фактическим замерам</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lead-name">Имя или название компании</label>
+              <input id="lead-name" type="text" placeholder="Например: Алексей, ООО ВентСтрой" required>
+            </div>
+            <div class="field">
+              <label for="lead-contact">Telegram, WhatsApp, телефон или Email</label>
+              <input id="lead-contact" type="text" placeholder="@username или +7 (999) 000-00-00" required>
+            </div>
+            <div class="field">
+              <label for="lead-comment">Кратко о задаче</label>
+              <textarea id="lead-comment" rows="3" placeholder="Например: нужен сайт + калькулятор для монтажа вентиляции / или расчёт ОВиК 180 м²"></textarea>
+            </div>
+            <div class="form-send-row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
+              <button class="btn btn-primary" type="submit">📧 Отправить на почту</button>
+              <button class="btn btn-emerald" type="button" id="lead-send-tg">✈️ Отправить в Telegram</button>
+            </div>
+
+            <div class="form-status" id="form-status">
+              <div id="form-status-text"></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Прямые контакты</h3>
+          <p>Отвечаем напрямую — без колл-центров. Можно сразу прислать ТЗ, планировку или ссылку на сайт-пример.</p>
+          <div class="direct-links">
+            <a class="direct-item" href="https://t.me/ZOV00752" target="_blank" rel="noopener">
+              <span>Telegram (лично)</span>
+              <strong>@ZOV00752 →</strong>
+            </a>
+            <a class="direct-item" href="https://t.me/TechnoPort2575bot" target="_blank" rel="noopener">
+              <span>Telegram-бот КП ОВиК</span>
+              <strong>@TechnoPort2575bot →</strong>
+            </a>
+            <a class="direct-item" href="tel:+79528739180">
+              <span>Телефон</span>
+              <strong>+7 (952) 873-91-80</strong>
+            </a>
+            <a class="direct-item" href="mailto:ventstil@bk.ru">
+              <span>Email</span>
+              <strong>ventstil@bk.ru</strong>
+            </a>
+          </div>
+          <div class="legal-note" style="margin-top:8px;">
+            Работа по договору-оферте или счёту-договору. ИП Аверьянов Юрий Владимирович (УСН 6%, без НДС). Безналичный расчёт на р/с в ООО «ОЗОН Банк» и онлайн-оплата (чеки 54-ФЗ).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Реквизиты Исполнителя</h4>
+          <div>ИП Аверьянов Юрий Владимирович</div>
+          <div>ИНН: 230216748594 · ОГРНИП: 321237500277460</div>
+          <div>Система налогообложения: УСН 6% («Доходы»), без НДС</div>
+          <div>Банк: ООО «ОЗОН Банк» · БИК 044525068 · Р/с 40802810200000025518</div>
+          <div>К/с 30101810645374525068 · ИНН банка 9703077050</div>
+        </div>
+        <div>
+          <h4>Документы и разделы</h4>
+          <div><a href="offerta.html">Публичная оферта и Политика обработки ПДн (152-ФЗ)</a></div>
+          <div><a href="calculators.html">Калькулятор воздуховодов, изоляции и труб</a></div>
+          <div><a href="reestr-vk.html">Реестр ВК / ИД онлайн</a></div>
+          <div><a href="normatives.html">Справочник нормативов СП 60 / СП 7</a></div>
+          <div><a href="article-ovik-errors.html">Статья: 5 ошибок расчёта ОВиК</a></div>
+          <div><a href="#products">Программы и Telegram-боты</a></div>
+          <div><a href="#dev">Разработка сайтов и программ под ключ</a></div>
+          <div><a href="#pto">Услуги ПТО и ОВиК</a></div>
+          <div><a href="#investor">Инвесторам и партнёрам</a></div>
+          <div style="margin-top:8px;">Поддержка: <a href="https://t.me/ZOV00752" target="_blank" rel="noopener">@ZOV00752</a> · <a href="mailto:ventstil@bk.ru">ventstil@bk.ru</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TechnoPort · ИП Аверьянов Юрий Владимирович</span>
+        <span>Расчёты на сайте и в боте носят ориентировочный характер. Редактор документации не заменяет ответственность исполнителя за фактические замеры и подписание документов.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js?v=15"></script>
+  <script src="app.js?v=11"></script>
+</body>
+</html>

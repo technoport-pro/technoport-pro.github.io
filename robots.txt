@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://technoport-pro.ru/sitemap.xml

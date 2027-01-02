@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Реестр ВК / ИД онлайн — опись PDF, поиск дублей SHA-1 и экспорт в Excel | TechnoPort</title>
+  <meta name="description" content="Бесплатный онлайн-инструмент ПТО: перетащите пачку PDF сертификатов, паспортов и АВК прямо в браузер. Мгновенная опись, подсчёт страниц, поиск дублей по SHA-1, авторазбор ГОСТ/ТУ/дат и выгрузка в Excel и PDF. Файлы никуда не загружаются.">
+  <meta name="keywords" content="реестр входного контроля онлайн, реестр ИД ПТО, опись PDF сертификатов, поиск дублей PDF SHA-1, реестр АВК Excel, исполнительная документация ОВиК, TechnoPort">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://technoport-pro.ru/reestr-vk.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="TechnoPort">
+  <meta property="og:title" content="Реестр ВК / ИД онлайн — опись PDF и поиск дублей в браузере">
+  <meta property="og:description" content="100% локально в браузере без отправки файлов на сервер: опись PDF, поиск дублей SHA-1, редактирование таблицы и экспорт в Excel / A4 PDF.">
+  <meta property="og:url" content="https://technoport-pro.ru/reestr-vk.html">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "TechnoPort — Реестр ВК / ИД онлайн",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web browser (desktop and mobile)",
+      "url": "https://technoport-pro.ru/reestr-vk.html",
+      "inLanguage": "ru-RU",
+      "description": "Бесплатный браузерный инструмент для инженеров ПТО: опись PDF-документов, поиск точных дубликатов SHA-1, авторазбор ГОСТ/ТУ/дат и выгрузка реестра в Excel (CSV) и A4 PDF без отправки файлов на сервер.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=15">
+  <style>
+    .rvk-hero {
+      padding: 40px 0 28px;
+      background: linear-gradient(135deg, #0f172a 0%, #172554 60%, #0f4c81 100%);
+      color: #f8fafc;
+    }
+    .rvk-hero h1 {
+      font-size: clamp(24px, 3.2vw, 36px);
+      line-height: 1.2;
+      margin: 10px 0 12px;
+    }
+    .rvk-hero p {
+      max-width: 780px;
+      color: #dbeafe;
+      margin: 0 0 16px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .rvk-privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #d1fae5;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .rvk-main {
+      padding: 28px 0 56px;
+    }
+    .rvk-dropzone {
+      border: 2px dashed #3b82f6;
+      border-radius: 16px;
+      background: #f0f7ff;
+      padding: 28px 20px;
+      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+    .rvk-dropzone.is-dragover {
+      background: #dbeafe;
+      border-color: #1d4ed8;
+      transform: scale(1.005);
+    }
+    .rvk-drop-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .rvk-drop-sub {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+    .rvk-drop-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .rvk-progress {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #1e40af;
+      font-weight: 600;
+      min-height: 18px;
+    }
+    .rvk-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0 16px;
+    }
+    .rvk-kpi {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .rvk-kpi-label {
+      font-size: 12px;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .rvk-kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .rvk-kpi-dup .rvk-kpi-val {
+      color: #b45309;
+    }
+    .rvk-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .rvk-toolbar-left,
+    .rvk-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .rvk-input,
+    .rvk-select {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      color: #0f172a;
+    }
+    .rvk-input {
+      min-width: 220px;
+    }
+    .rvk-table-wrap {
+      overflow-x: auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .rvk-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      font-size: 13px;
+    }
+    .rvk-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    .rvk-table td {
+      padding: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .rvk-table tr.is-dup {
+      background: #fffbeb;
+    }
+    .rvk-table input[type="text"],
+    .rvk-table select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 12.5px;
+      background: #fff;
+      color: #0f172a;
+      box-sizing: border-box;
+    }
+    .rvk-table input[type="text"]:focus,
+    .rvk-table select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    }
+    .rvk-file-name {
+      font-weight: 600;
+      color: #0f172a;
+      word-break: break-word;
+      max-width: 240px;
+    }
+    .rvk-file-meta {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .rvk-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .rvk-badge-ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .rvk-badge-dup {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .rvk-del-btn {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 6px;
+      padding: 5px 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .rvk-del-btn:hover {
+      background: #fee2e2;
+    }
+    .rvk-empty {
+      padding: 32px 16px;
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+    }
+    .rvk-upsell {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .rvk-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    @media (max-width: 820px) {
+      .rvk-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .rvk-upsell {
+        grid-template-columns: 1fr;
+      }
+      .rvk-input {
+        min-width: 100%;
+      }
+    }
+  </style>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115817422', 'ym');
+
+    ym(115817422, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115817422" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">TP</span>
+        <span>TechnoPort</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">О нас <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="index.html#about-history">История создания</a>
+            <a href="index.html#about-achievements">Наши достижения</a>
+            <a href="index.html#about-team">Наша команда</a>
+            <a href="article-ovik-errors.html">Статья в СМИ</a>
+            <div class="nav-sep"></div>
+            <a href="index.html#contact">Наши контакты</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">Инженерные программы <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="index.html#products">🤖 Telegram-бот КП ОВиК</a>
+            <a href="calculators.html">📐 Калькулятор воздуховодов м²</a>
+            <a href="reestr-vk.html">🗂 Реестр ВК / ИД онлайн</a>
+            <div class="nav-sep"></div>
+            <a href="conditioning.html">❄️ Подбор кондиционирования (РРЦ)</a>
+            <a href="ventilation.html">💨 Подбор вентиляции и ПВУ (РРЦ)</a>
+            <a href="index.html#products">📄 Редактор документации ОВиК / ПТО</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">Монтаж <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="montazh.html?dir=ventilation#order">💨 Монтаж вентиляции и ПВУ</a>
+            <a href="montazh.html?dir=conditioning#order">❄️ Монтаж кондиционирования</a>
+            <a href="montazh.html?dir=heating#order">🔥 Монтаж отопления</a>
+            <div class="nav-sep"></div>
+            <a href="montazh.html">📋 Поставка и монтаж под ключ (опросник)</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">Нормативы <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="normatives.html#norm-vent">💨 Вентиляция (СП 60 / СП 7)</a>
+            <a href="normatives.html#norm-ac">❄️ Кондиционирование (ГОСТ 30494)</a>
+            <a href="normatives.html#norm-heat">🔥 Отопление (СП 60 / СП 50)</a>
+            <a href="normatives.html#norm-build">🏗 Общестрой — сжато (СП 48 / 71 / 73)</a>
+            <div class="nav-sep"></div>
+            <a href="normatives.html#docs">📚 Полный список СП / ГОСТ</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">ПТО и ОВиК <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="index.html#pto">Услуги ПТО, проект и комплектация</a>
+            <a href="conditioning.html">Кондиционирование под ключ</a>
+            <a href="ventilation.html">Вентиляция и ПВУ под ключ</a>
+          </div>
+        </div>
+        <a href="index.html#investor">Инвестор</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-contact-btn" href="index.html#contact">Контакты</a>
+        <button class="account-btn" type="button" id="tp-account-btn" title="Быстрый вход или регистрация без пароля">👤 Войти / Регистрация</button>
+        <a class="btn btn-primary btn-sm" href="https://t.me/TechnoPort2575bot" target="_blank" rel="noopener">
+          🤖 Бот КП
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="rvk-hero">
+    <div class="container">
+      <div class="rvk-privacy-pill">🔒 100% локально в браузере: ваши PDF-файлы никуда не загружаются</div>
+      <h1>Реестр ВК / ИД онлайн — опись PDF, поиск дублей и выгрузка в Excel за 10 секунд</h1>
+      <p>Перетащите папку сертификатов, паспортов, деклараций, протоколов, АВК и АОСР: инструмент посчитает страницы, найдёт точные дубликаты по SHA-1, автоматически разберёт тип документа, ГОСТ / ТУ / СП, номер и дату, даст отредактировать таблицу и выгрузить готовый реестр в Excel (CSV) и A4 PDF.</p>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="rvk-main">
+    <div class="container">
+      <div class="rvk-dropzone" id="rvk-dropzone" role="button" tabindex="0" aria-label="Загрузить файлы для описи">
+        <input id="rvk-files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" style="display:none;">
+        <div class="rvk-drop-title">Перетащите файлы PDF / JPG / DOCX / XLSX сюда</div>
+        <div class="rvk-drop-sub">Обработка идёт прямо на вашем компьютере (Web Crypto SHA-1) — безопасно для коммерческих объектов</div>
+        <div class="rvk-drop-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="rvk-pick">📁 Выбрать файлы</button>
+          <button class="btn btn-emerald btn-sm" type="button" id="rvk-demo">✨ Загрузить демо-пачку (6 файлов)</button>
+          <button class="btn btn-outline btn-sm" type="button" id="rvk-clear">Очистить</button>
+        </div>
+        <div class="rvk-progress" id="rvk-progress"></div>
+      </div>
+
+      <div class="rvk-kpis">
+        <div class="rvk-kpi">
+          <div class="rvk-kpi-label">Всего файлов</div>
+          <div class="rvk-kpi-val" id="rvk-kpi-files">0</div>
+        </div>
+        <div class="rvk-kpi">
+          <div class="rvk-kpi-label">Страниц (PDF)</div>
+          <div class="rvk-kpi-val" id="rvk-kpi-pages">0</div>
+        </div>
+        <div class="rvk-kpi rvk-kpi-dup">
+          <div class="rvk-kpi-label">Найдено дублей (SHA-1)</div>
+          <div class="rvk-kpi-val" id="rvk-kpi-dups">0</div>
+        </div>
+        <div class="rvk-kpi">
+          <div class="rvk-kpi-label">Общий размер</div>
+          <div class="rvk-kpi-val" id="rvk-kpi-size">0.0 МБ</div>
+        </div>
+      </div>
+
+      <div class="rvk-toolbar">
+        <div class="rvk-toolbar-left">
+          <input class="rvk-input" id="rvk-search" type="search" placeholder="Поиск по файлу, ГОСТ, №, материалу…">
+          <select class="rvk-select" id="rvk-filter">
+            <option value="all">Все строки</option>
+            <option value="unique">Без дублей</option>
+            <option value="dups">Только дубли</option>
+          </select>
+          <button class="btn btn-outline btn-sm" type="button" id="rvk-dedup">Удалить дубли</button>
+        </div>
+        <div class="rvk-toolbar-right">
+          <button class="btn btn-emerald btn-sm" type="button" id="rvk-export-csv">📊 Скачать Excel (CSV)</button>
+          <button class="btn btn-primary btn-sm" type="button" id="rvk-export-pdf">🖨 Печать / A4 PDF</button>
+        </div>
+      </div>
+
+      <div class="rvk-table-wrap">
+        <table class="rvk-table" id="rvk-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Файл / размер</th>
+              <th>Стр.</th>
+              <th>Тип документа</th>
+              <th>Наименование / материал</th>
+              <th>ГОСТ / ТУ / СП</th>
+              <th>№ и дата</th>
+              <th>Статус</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="rvk-tbody">
+            <tr>
+              <td colspan="9" class="rvk-empty">Пока нет файлов. Перетащите пачку PDF выше или нажмите «Загрузить демо-пачку (6 файлов)».</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="rvk-note">
+        * Бесплатная веб-версия разбирает метаданные файлов (имя, размер, число страниц PDF и контрольную сумму SHA-1) локально в браузере без отправки документов на сервер. Для распознавания отсканированных PDF без текстового слоя используйте настольную версию <strong>TechnoPort Реестр ВК PRO</strong> или закажите разбор ИД / ПТО под ключ.
+      </p>
+
+      <!-- Upsell -->
+      <section class="rvk-upsell">
+        <article class="card card-featured">
+          <span class="badge badge-soon">● Для Windows · PRO</span>
+          <h3>TechnoPort Реестр ВК PRO</h3>
+          <p>Десктопная программа для быстрого разбора 300–500+ сканов на реальном объекте — без ручной перепечатки в Excel.</p>
+          <ul class="feature-list">
+            <li>Локальный OCR сканов (PaddleOCR) на вашем ПК без интернета;</li>
+            <li>Авточтение таблиц Актов входного контроля (АВК) и материалов;</li>
+            <li>Привязка сертификатов к актам и сборка готовых PDF-комплектов;</li>
+            <li>Поиск похожих дубликатов (даже с разным сжатием/сканированием).</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">от 9 900 ₽ <small>разовая лицензия / на отдел ПТО</small></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a class="btn btn-primary btn-sm" href="index.html#contact">Запросить PRO-версию</a>
+              <a class="btn btn-outline btn-sm" href="https://t.me/ZOV00752" target="_blank" rel="noopener">Написать в Telegram</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-custom">● Под ключ · ИП УСН 6%</span>
+          <h3>Услуги ПТО под ключ</h3>
+          <p>Передайте нам папку со сканами и проектом — соберём готовый комплект исполнительной документации к сдаче технадзору.</p>
+          <ul class="feature-list">
+            <li>Опись и реестр входного контроля (Excel + PDF);</li>
+            <li>АОСР, исполнительные схемы, ведомости и комплектация по актам;</li>
+            <li>Работа по договору с юрлицами и ИП по всей России;</li>
+            <li>Соблюдение требований СП и замечаний строительного контроля.</li>
+          </ul>
+          <div class="card-footer">
+            <div class="price">от 30 000 ₽ <small>за комплект ИД</small></div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a class="btn btn-emerald btn-sm" href="index.html#contact">Оставить заявку на ПТО</a>
+              <a class="btn btn-outline btn-sm" href="https://t.me/ZOV00752" target="_blank" rel="noopener">@ZOV00752 →</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Реквизиты Исполнителя</h4>
+          <div>ИП Аверьянов Юрий Владимирович</div>
+          <div>ИНН: 230216748594 · ОГРНИП: 321237500277460</div>
+          <div>Система налогообложения: УСН 6% («Доходы»), без НДС</div>
+        </div>
+        <div>
+          <h4>Инструменты и разделы</h4>
+          <div><a href="index.html">Главная TechnoPort</a></div>
+          <div><a href="calculators.html">Калькулятор воздуховодов, изоляции и труб</a></div>
+          <div><a href="reestr-vk.html">Реестр ВК / ИД онлайн</a></div>
+          <div><a href="normatives.html">Справочник нормативов СП 60 / СП 7</a></div>
+          <div><a href="index.html#pto">Услуги ПТО и ОВиК</a></div>
+          <div><a href="index.html#investor">Инвесторам и партнёрам</a></div>
+          <div><a href="offerta.html">Публичная оферта и Политика ПДн</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2027 TechnoPort · ИП Аверьянов Юрий Владимирович</span>
+        <span>Файлы обрабатываются локально в вашем браузере и не передаются на внешние серверы.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js?v=15"></script>
+  <script src="reestr-vk.js?v=1"></script>
+</body>
+</html>

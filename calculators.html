@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор площади воздуховодов онлайн (СП 60.13330), теплоизоляция, огнезащита EI, трубы — TechnoPort</title>
+  <meta name="description" content="Бесплатный онлайн-калькулятор площади прямоугольных и круглых воздуховодов и фасонных частей по СП 60.13330, расчёт массы оцинковки, теплоизоляции, огнезащиты EI 30–180, труб, подбор сечения, выгрузка в Excel (CSV) и КП A4 PDF.">
+  <meta name="keywords" content="калькулятор площади воздуховодов, расчёт оцинковки СП 60.13330, фасонные части площадь, расчёт теплоизоляции воздуховодов, огнезащита воздуховодов EI 60 EI 120, объём воды в трубах, подбор сечения воздуховода">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://technoport-pro.ru/calculators.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="TechnoPort">
+  <meta property="og:title" content="Калькулятор площади воздуховодов, изоляции, огнезащиты и труб — TechnoPort">
+  <meta property="og:description" content="Бесплатный инженерный калькулятор ОВиК: прямые и фасонные части, СП 60.13330, теплоизоляция, огнезащита EI 30–180, трубы, спецификация Excel и КП A4 PDF.">
+  <meta property="og:url" content="https://technoport-pro.ru/calculators.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Калькулятор площади воздуховодов онлайн — TechnoPort">
+  <meta name="twitter:description" content="Расчёт площади воздуховодов, массы оцинковки, теплоизоляции, огнезащиты EI и труб с экспортом в Excel и КП A4 PDF.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Инженерный калькулятор воздуховодов, изоляции, огнезащиты и труб — TechnoPort",
+          "url": "https://technoport-pro.ru/calculators.html",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Web Browser",
+          "inLanguage": "ru-RU",
+          "description": "Онлайн-расчёт площади прямоугольных и круглых воздуховодов и фасонных частей по СП 60.13330, массы оцинкованной стали, теплоизоляции, огнезащиты EI 30–180, труб и подбора сечения со спецификацией Excel (CSV) и генератором КП A4 PDF.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "RUB"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Как рассчитать площадь прямоугольного и круглого воздуховода?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Для прямого прямоугольного участка: S = 2 × (A + B) × L, где A, B и L указаны в метрах. Для круглого воздуховода: S = π × D × L. Для фасонных частей (отводы, переходы, тройники, врезки, утки, заглушки) калькулятор учитывает развёртку поверхности и настраиваемый запас на фальцы и отходы (по умолчанию 10%)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Какая толщина оцинкованной стали принимается по СП 60.13330?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Для прямоугольных воздуховодов общеобменной вентиляции: до 250 мм — 0.5 мм, 300–1000 мм — 0.7 мм, 1250–2000 мм — 0.9 мм, свыше 2000 мм — 1.2 мм. Для круглых: до 200 мм — 0.5 мм, 250–450 мм — 0.6 мм, 500–800 мм — 0.7 мм, 900–1250 мм — 1.0 мм."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как учитывается толщина теплоизоляции при расчёте площади?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Расчёт ведётся по наружному контуру изоляции: для прямоугольного воздуховода S = 2 × (A + B + 4·δ) × L, для круглого S = π × (D + 2·δ) × L, где δ — толщина материала (мм → м). Также автоматически оценивается число рулонов, алюминиевый скотч и клей."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как посчитать огнезащиту воздуховодов EI 30, EI 60, EI 120, EI 180?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Выберите предел огнестойкости EI и тип системы (базальтовый мат МБОР/Огневент с клеем, конструктивная плита/мат Conlit на приварных шпильках или огнезащитная мастика). Калькулятор рассчитает площадь с запасом, расход клея/мастики в вёдрах по 20 кг, шпильки и скотч. Фактический расход всегда уточняйте по сертификату и ТР производителя."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как определить внутренний объём воды в трубах и скорость потока?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Внутренний объём вычисляется по формуле V = (π × Dвн² / 4) × L × 1000 (литры). Скорость теплоносителя определяется по расходу G (м³/ч): v = (G / 3600) / (π × Dвн² / 4). Рекомендуемый диапазон для систем отопления и холодоснабжения — 0.4–1.5 м/с."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=15">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115817422', 'ym');
+
+    ym(115817422, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115817422" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">TP</span>
+        <span>TechnoPort</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">О нас <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="index.html#about-history">История создания</a>
+            <a href="index.html#about-achievements">Наши достижения</a>
+            <a href="index.html#about-team">Наша команда</a>
+            <a href="article-ovik-errors.html">Статья в СМИ</a>
+            <div class="nav-sep"></div>
+            <a href="index.html#contact">Наши контакты</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">Инженерные программы <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="index.html#products">🤖 Telegram-бот КП ОВиК</a>
+            <a href="calculators.html">📐 Калькулятор воздуховодов м²</a>
+            <a href="reestr-vk.html">🗂 Реестр ВК / ИД онлайн</a>
+            <div class="nav-sep"></div>
+            <a href="conditioning.html">❄️ Подбор кондиционирования (РРЦ)</a>
+            <a href="ventilation.html">💨 Подбор вентиляции и ПВУ (РРЦ)</a>
+            <a href="index.html#products">📄 Редактор документации ОВиК / ПТО</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">Монтаж <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="montazh.html?dir=ventilation#order">💨 Монтаж вентиляции и ПВУ</a>
+            <a href="montazh.html?dir=conditioning#order">❄️ Монтаж кондиционирования</a>
+            <a href="montazh.html?dir=heating#order">🔥 Монтаж отопления</a>
+            <div class="nav-sep"></div>
+            <a href="montazh.html">📋 Поставка и монтаж под ключ (опросник)</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">Нормативы <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="normatives.html#norm-vent">💨 Вентиляция (СП 60 / СП 7)</a>
+            <a href="normatives.html#norm-ac">❄️ Кондиционирование (ГОСТ 30494)</a>
+            <a href="normatives.html#norm-heat">🔥 Отопление (СП 60 / СП 50)</a>
+            <a href="normatives.html#norm-build">🏗 Общестрой — сжато (СП 48 / 71 / 73)</a>
+            <div class="nav-sep"></div>
+            <a href="normatives.html#docs">📚 Полный список СП / ГОСТ</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">ПТО и ОВиК <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="index.html#pto">Услуги ПТО, проект и комплектация</a>
+            <a href="conditioning.html">Кондиционирование под ключ</a>
+            <a href="ventilation.html">Вентиляция и ПВУ под ключ</a>
+          </div>
+        </div>
+        <a href="index.html#investor">Инвестор</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-contact-btn" href="index.html#contact">Контакты</a>
+        <button class="account-btn" type="button" id="tp-account-btn" title="Быстрый вход или регистрация без пароля">👤 Войти / Регистрация</button>
+        <a class="btn btn-primary btn-sm" href="https://t.me/TechnoPort2575bot" target="_blank" rel="noopener">
+          🤖 Бот КП
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Hero -->
+  <section class="eng-hero">
+    <div class="container eng-hero-inner">
+      <div>
+        <h1>Инженерный калькулятор ОВиК</h1>
+        <p>Площадь воздуховодов и фасонины, масса оцинковки (СП 60.13330), теплоизоляция, огнезащита и трубы — со спецификацией в Excel.</p>
+      </div>
+      <div class="eng-hero-badges">
+        <span class="eng-chip">Без регистрации</span>
+        <span class="eng-chip">Пересчёт сразу при вводе</span>
+        <span class="eng-chip">CSV / PDF спецификация</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="eng-main">
+    <div class="container">
+
+      <!-- Main Calc Window -->
+      <section class="calc-shell" aria-label="Инженерный калькулятор ОВиК">
+
+        <!-- Аккуратные необъёмные вкладки в самом верху окна расчёта -->
+        <div class="calc-tabs" role="tablist">
+          <button class="calc-tab active" type="button" role="tab" aria-selected="true" data-tab="rect">
+            ▭ Прямоугольный
+          </button>
+          <button class="calc-tab" type="button" role="tab" aria-selected="false" data-tab="round">
+            ○ Круглый
+          </button>
+          <button class="calc-tab" type="button" role="tab" aria-selected="false" data-tab="insul">
+            🧱 Теплоизоляция
+          </button>
+          <button class="calc-tab" type="button" role="tab" aria-selected="false" data-tab="fire">
+            🔥 Огнезащита
+          </button>
+          <button class="calc-tab" type="button" role="tab" aria-selected="false" data-tab="pipe">
+            🔧 Трубы
+          </button>
+          <button class="calc-tab" type="button" role="tab" aria-selected="false" data-tab="sizing">
+            📐 Подбор сечения
+          </button>
+        </div>
+
+        <!-- TAB 1: Прямоугольный -->
+        <div class="calc-pane active" id="pane-rect" role="tabpanel">
+          <div class="shape-pills" id="rect-shapes"></div>
+          <div class="calc-workspace">
+            <div class="calc-input-col">
+              <div class="svg-row">
+                <div class="shape-svg-box">
+                  <div id="rect-svg"></div>
+                  <div class="shape-svg-caption" id="rect-svg-cap">Прямой участок</div>
+                </div>
+                <div class="form-grid" id="rect-params"></div>
+              </div>
+              <div class="form-grid-3">
+                <div class="eng-field">
+                  <label for="rect-qty">Количество, шт</label>
+                  <input id="rect-qty" type="number" min="1" step="1" value="1">
+                </div>
+                <div class="eng-field">
+                  <label for="rect-thick">Толщина стали</label>
+                  <select id="rect-thick">
+                    <option value="auto">Авто (СП 60.13330)</option>
+                    <option value="0.5">0.5 мм</option>
+                    <option value="0.6">0.6 мм</option>
+                    <option value="0.7">0.7 мм</option>
+                    <option value="0.8">0.8 мм</option>
+                    <option value="0.9">0.9 мм</option>
+                    <option value="1.0">1.0 мм</option>
+                    <option value="1.2">1.2 мм</option>
+                  </select>
+                </div>
+                <div class="eng-field">
+                  <label for="rect-waste">Запас (фальцы/отходы), %</label>
+                  <input id="rect-waste" type="number" min="0" max="50" step="1" value="10">
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="eng-field">
+                  <label for="rect-price">Цена работы/металла, ₽/м² (необяз.)</label>
+                  <input id="rect-price" type="number" min="0" step="50" value="0" placeholder="Например: 1200">
+                </div>
+                <div class="eng-field">
+                  <label for="rect-note">Метка / система (необяз.)</label>
+                  <input id="rect-note" type="text" placeholder="Например: П1, В1, офис 2 эт.">
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-result-col">
+              <div class="calc-result-head">
+                <h3 id="rect-res-title">Прямой участок (прям.)</h3>
+                <span class="calc-result-tag" id="rect-res-thick-tag">0.5 мм по СП</span>
+              </div>
+              <div class="res-main">
+                <div class="res-card">
+                  <div class="res-label">Чистая площадь</div>
+                  <div class="res-value blue" id="rect-area-net">0.00 м²</div>
+                  <div class="res-sub" id="rect-area-unit">0.00 м² / шт</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label">С запасом (<span id="rect-waste-lbl">10</span>%)</div>
+                  <div class="res-value accent" id="rect-area-gross">0.00 м²</div>
+                  <div class="res-sub">для заказа металла</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label">Масса стали (7.85 кг/м²·мм)</div>
+                  <div class="res-value" id="rect-mass">0.0 кг</div>
+                  <div class="res-sub" id="rect-sheets">0.00 листа 1250×2500</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label">Стоимость позиции</div>
+                  <div class="res-value amber" id="rect-cost">—</div>
+                  <div class="res-sub" id="rect-flange">Шинорейка ~0.0 м</div>
+                </div>
+              </div>
+              <div class="res-note" id="rect-formula-note">
+                Размеры вводятся в миллиметрах (мм). Толщина подбирается автоматически по наибольшей стороне (СП 60.13330).
+              </div>
+              <button class="btn btn-emerald btn-block" type="button" id="rect-add">
+                + Добавить в спецификацию
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Круглый -->
+        <div class="calc-pane" id="pane-round" role="tabpanel">
+          <div class="shape-pills" id="round-shapes"></div>
+          <div class="calc-workspace">
+            <div class="calc-input-col">
+              <div class="svg-row">
+                <div class="shape-svg-box">
+                  <div id="round-svg"></div>
+                  <div class="shape-svg-caption" id="round-svg-cap">Прямой участок</div>
+                </div>
+                <div class="form-grid" id="round-params"></div>
+              </div>
+              <div class="form-grid-3">
+                <div class="eng-field">
+                  <label for="round-qty">Количество, шт</label>
+                  <input id="round-qty" type="number" min="1" step="1" value="1">
+                </div>
+                <div class="eng-field">
+                  <label for="round-thick">Толщина стали</label>
+                  <select id="round-thick">
+                    <option value="auto">Авто (СП 60.13330)</option>
+                    <option value="0.5">0.5 мм</option>
+                    <option value="0.6">0.6 мм</option>
+                    <option value="0.7">0.7 мм</option>
+                    <option value="0.8">0.8 мм</option>
+                    <option value="0.9">0.9 мм</option>
+                    <option value="1.0">1.0 мм</option>
+                    <option value="1.2">1.2 мм</option>
+                  </select>
+                </div>
+                <div class="eng-field">
+                  <label for="round-waste">Запас (замки/отходы), %</label>
+                  <input id="round-waste" type="number" min="0" max="50" step="1" value="10">
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="eng-field">
+                  <label for="round-price">Цена работы/металла, ₽/м² (необяз.)</label>
+                  <input id="round-price" type="number" min="0" step="50" value="0" placeholder="Например: 1100">
+                </div>
+                <div class="eng-field">
+                  <label for="round-note">Метка / система (необяз.)</label>
+                  <input id="round-note" type="text" placeholder="Например: В2, санузлы">
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-result-col">
+              <div class="calc-result-head">
+                <h3 id="round-res-title">Прямой участок (кругл.)</h3>
+                <span class="calc-result-tag" id="round-res-thick-tag">0.5 мм по СП</span>
+              </div>
+              <div class="res-main">
+                <div class="res-card">
+                  <div class="res-label">Чистая площадь</div>
+                  <div class="res-value blue" id="round-area-net">0.00 м²</div>
+                  <div class="res-sub" id="round-area-unit">0.00 м² / шт</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label">С запасом (<span id="round-waste-lbl">10</span>%)</div>
+                  <div class="res-value accent" id="round-area-gross">0.00 м²</div>
+                  <div class="res-sub">для заказа металла</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label">Масса стали</div>
+                  <div class="res-value" id="round-mass">0.0 кг</div>
+                  <div class="res-sub" id="round-sheets">0.00 листа 1250×2500</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label">Стоимость позиции</div>
+                  <div class="res-value amber" id="round-cost">—</div>
+                  <div class="res-sub" id="round-perim">Периметр 0.00 м</div>
+                </div>
+              </div>
+              <div class="res-note" id="round-formula-note">
+                Стандартные диаметры РФ: 100, 125, 160, 200, 250, 315, 355, 400, 450, 500, 630, 710, 800, 1000 мм.
+              </div>
+              <button class="btn btn-emerald btn-block" type="button" id="round-add">
+                + Добавить в спецификацию
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Теплоизоляция -->
+        <div class="calc-pane" id="pane-insul" role="tabpanel">
+          <div class="shape-pills" id="insul-modes">
+            <button class="shape-pill active" type="button" data-mode="rect">На прямоугольный воздуховод</button>
+            <button class="shape-pill" type="button" data-mode="round">На круглый воздуховод</button>
+            <button class="shape-pill" type="button" data-mode="area">По готовой площади (м²)</button>
+          </div>
+          <div class="calc-workspace">
+            <div class="calc-input-col">
+              <div class="svg-row">
+                <div class="shape-svg-box">
+                  <div id="insul-svg"></div>
+                  <div class="shape-svg-caption" id="insul-svg-cap">Изоляция с учётом 4·δ</div>
+                </div>
+                <div class="form-grid" id="insul-dim-fields"></div>
+              </div>
+              <div class="form-grid">
+                <div class="eng-field eng-field-full">
+                  <label for="insul-mat">Материал теплоизоляции</label>
+                  <select id="insul-mat">
+                    <option value="kflex">Вспененный каучук (K-Flex ST / Air)</option>
+                    <option value="penofol">Фольгированный ППЭ (Пенофол / Пенотерм)</option>
+                    <option value="lamella">Ламельный базальтовый мат (Rockwool / ТехноНИКОЛЬ)</option>
+                    <option value="wool">Минеральная вата рулонная (ISOVER / URSA фольгир.)</option>
+                  </select>
+                </div>
+                <div class="eng-field">
+                  <label for="insul-thick">Толщина изоляции δ, мм</label>
+                  <select id="insul-thick">
+                    <option value="6">6 мм</option>
+                    <option value="10">10 мм</option>
+                    <option value="13" selected>13 мм</option>
+                    <option value="19">19 мм</option>
+                    <option value="20">20 мм</option>
+                    <option value="25">25 мм</option>
+                    <option value="30">30 мм</option>
+                    <option value="40">40 мм</option>
+                    <option value="50">50 мм</option>
+                  </select>
+                </div>
+                <div class="eng-field">
+                  <label for="insul-waste">Запас на нахлёст/подрезку, %</label>
+                  <input id="insul-waste" type="number" min="0" max="50" step="1" value="12">
+                </div>
+                <div class="eng-field">
+                  <label for="insul-price">Цена материала, ₽/м² (необяз.)</label>
+                  <input id="insul-price" type="number" min="0" step="20" value="0" placeholder="Например: 650">
+                </div>
+                <div class="eng-field">
+                  <label for="insul-note">Метка / примечание</label>
+                  <input id="insul-note" type="text" placeholder="Например: П1 улица">
+                </div>
+              </div>
+              <div class="inline-action-row" id="insul-pull-row">
+                <button class="btn btn-ghost btn-xs" type="button" id="insul-pull-spec">
+                  📥 Подтянуть площадь воздуховодов из спецификации
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-result-col">
+              <div class="calc-result-head">
+                <h3 id="insul-res-title">Теплоизоляция воздуховодов</h3>
+                <span class="calc-result-tag" id="insul-res-tag">δ = 13 мм</span>
+              </div>
+              <div class="res-main">
+                <div class="res-card">
+                  <div class="res-label">Площадь по наружн. слою</div>
+                  <div class="res-value blue" id="insul-area-net">0.00 м²</div>
+                  <div class="res-sub" id="insul-area-bare">По металлу: 0.00 м²</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label">К заказу (+<span id="insul-waste-lbl">12</span>%)</div>
+                  <div class="res-value accent" id="insul-area-gross">0.00 м²</div>
+                  <div class="res-sub" id="insul-rolls">~0.0 рул.</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label">Алюм. скотч (50 м/рул.)</div>
+                  <div class="res-value" id="insul-tape">0 шт</div>
+                  <div class="res-sub" id="insul-glue">Клей: 0.0 кг</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label">Стоимость материала</div>
+                  <div class="res-value amber" id="insul-cost">—</div>
+                  <div class="res-sub" id="insul-roll-meta">Рулон: 10 м²</div>
+                </div>
+              </div>
+              <div class="res-note" id="insul-note-box">
+                Для прямоугольного сечения учтён прирост периметра 4·δ (по двум углам на каждую сторону), для круглого — π·(D + 2·δ).
+              </div>
+              <button class="btn btn-emerald btn-block" type="button" id="insul-add">
+                + Добавить в спецификацию
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Огнезащита -->
+        <div class="calc-pane" id="pane-fire" role="tabpanel">
+          <div class="shape-pills" id="fire-ei-pills">
+            <button class="shape-pill" type="button" data-ei="30">EI 30</button>
+            <button class="shape-pill" type="button" data-ei="45">EI 45</button>
+            <button class="shape-pill active" type="button" data-ei="60">EI 60</button>
+            <button class="shape-pill" type="button" data-ei="90">EI 90</button>
+            <button class="shape-pill" type="button" data-ei="120">EI 120</button>
+            <button class="shape-pill" type="button" data-ei="150">EI 150</button>
+            <button class="shape-pill" type="button" data-ei="180">EI 180</button>
+          </div>
+          <div class="calc-workspace">
+            <div class="calc-input-col">
+              <div class="form-grid">
+                <div class="eng-field eng-field-full">
+                  <label for="fire-mat">Система огнезащиты</label>
+                  <select id="fire-mat">
+                    <option value="mbor">Базальтовый мат (МБОР / Огневент / ET-Vent) + клей</option>
+                    <option value="conlit">Конструктивная плита/мат (Rockwool Conlit / Wired Mat) + шпильки</option>
+                    <option value="mastic">Огнезащитная обмазка / мастика (без рулонов)</option>
+                  </select>
+                </div>
+                <div class="eng-field">
+                  <label for="fire-area">Площадь воздуховодов, м²</label>
+                  <input id="fire-area" type="number" min="0.1" step="0.5" value="25">
+                </div>
+                <div class="eng-field">
+                  <label for="fire-waste">Запас на подрезку и нахлёст, %</label>
+                  <input id="fire-waste" type="number" min="0" max="50" step="1" value="15">
+                </div>
+                <div class="eng-field">
+                  <label for="fire-price">Цена комплекта, ₽/м² (необяз.)</label>
+                  <input id="fire-price" type="number" min="0" step="50" value="0" placeholder="Например: 1450">
+                </div>
+                <div class="eng-field">
+                  <label for="fire-note">Система / примечание</label>
+                  <input id="fire-note" type="text" placeholder="Например: ДУ1, ПД1">
+                </div>
+              </div>
+              <div class="inline-action-row">
+                <button class="btn btn-ghost btn-xs" type="button" id="fire-pull-spec">
+                  📥 Подтянуть м² воздуховодов из спецификации
+                </button>
+              </div>
+              <div class="shape-svg-box" style="flex-direction: row; gap: 16px; justify-content: flex-start; min-height: auto; padding: 12px 16px;">
+                <div id="fire-svg" style="flex-shrink: 0;"></div>
+                <div style="font-size: 12.5px; color: #334155; line-height: 1.5;" id="fire-spec-hint">
+                  Ориентировочный состав системы подбирается по пределу огнестойкости EI. Перед закупкой сверяйте расход клея и толщину с сертификатом конкретного производителя.
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-result-col">
+              <div class="calc-result-head">
+                <h3 id="fire-res-title">Огнезащита EI 60</h3>
+                <span class="calc-result-tag" id="fire-res-thick-tag">Толщина ~8 мм</span>
+              </div>
+              <div class="res-main">
+                <div class="res-card">
+                  <div class="res-label">Площадь с запасом</div>
+                  <div class="res-value accent" id="fire-area-gross">0.00 м²</div>
+                  <div class="res-sub" id="fire-area-sub">Чистая: 0.00 м²</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label" id="fire-aux1-lbl">Клей / состав</div>
+                  <div class="res-value blue" id="fire-aux1-val">0.0 кг</div>
+                  <div class="res-sub" id="fire-aux1-sub">0 вёдер по 20 кг</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label" id="fire-aux2-lbl">Алюм. скотч / лента</div>
+                  <div class="res-value" id="fire-aux2-val">0 рул.</div>
+                  <div class="res-sub" id="fire-aux2-sub">по 50 м</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label">Стоимость позиции</div>
+                  <div class="res-value amber" id="fire-cost">—</div>
+                  <div class="res-sub" id="fire-pack-sub">~0.0 рул.</div>
+                </div>
+              </div>
+              <div class="res-note warn" id="fire-warn-note">
+                Важно: для сдачи МЧС / ПТО фактические толщины, расход клея и шаг шпилек принимаются строго по технологическому регламенту (ТР) выбранной марки.
+              </div>
+              <button class="btn btn-emerald btn-block" type="button" id="fire-add">
+                + Добавить в спецификацию
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Трубы -->
+        <div class="calc-pane" id="pane-pipe" role="tabpanel">
+          <div class="shape-pills" id="pipe-mats">
+            <button class="shape-pill active" type="button" data-mat="steel">Сталь ВГП / ЭСП</button>
+            <button class="shape-pill" type="button" data-mat="copper">Медь (кондиционеры)</button>
+            <button class="shape-pill" type="button" data-mat="ppr">ППР (полипропилен)</button>
+            <button class="shape-pill" type="button" data-mat="pex">PEX / металлопластик</button>
+          </div>
+          <div class="calc-workspace">
+            <div class="calc-input-col">
+              <div class="svg-row">
+                <div class="shape-svg-box">
+                  <div id="pipe-svg"></div>
+                  <div class="shape-svg-caption" id="pipe-svg-cap">Сталь ВГП</div>
+                </div>
+                <div class="form-grid">
+                  <div class="eng-field eng-field-full">
+                    <label for="pipe-size">Типоразмер трубы</label>
+                    <select id="pipe-size"></select>
+                  </div>
+                  <div class="eng-field">
+                    <label for="pipe-len">Длина магистрали, м</label>
+                    <input id="pipe-len" type="number" min="0.1" step="0.5" value="20">
+                  </div>
+                  <div class="eng-field">
+                    <label for="pipe-insul">Толщина изоляции, мм</label>
+                    <select id="pipe-insul">
+                      <option value="0">Без изоляции</option>
+                      <option value="9">9 мм</option>
+                      <option value="13" selected>13 мм</option>
+                      <option value="19">19 мм</option>
+                      <option value="25">25 мм</option>
+                      <option value="32">32 мм</option>
+                    </select>
+                  </div>
+                  <div class="eng-field">
+                    <label for="pipe-flow">Расход воды, м³/ч (необяз.)</label>
+                    <input id="pipe-flow" type="number" min="0" step="0.1" value="1.5">
+                  </div>
+                  <div class="eng-field">
+                    <label for="pipe-note">Система / ветка</label>
+                    <input id="pipe-note" type="text" placeholder="Например: Т1/Т2, трасса 1">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-result-col">
+              <div class="calc-result-head">
+                <h3 id="pipe-res-title">Труба стальная Ду 25</h3>
+                <span class="calc-result-tag" id="pipe-res-dims">Dн 33.5 / Dвн 27.1 мм</span>
+              </div>
+              <div class="res-main">
+                <div class="res-card">
+                  <div class="res-label">Наружная площадь</div>
+                  <div class="res-value blue" id="pipe-area-ext">0.00 м²</div>
+                  <div class="res-sub">окраска / грунт</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label">Внутренний объём</div>
+                  <div class="res-value accent" id="pipe-volume">0.0 л</div>
+                  <div class="res-sub">вода / гликоль</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label">Изоляция (наруж. м²)</div>
+                  <div class="res-value" id="pipe-insul-area">0.00 м²</div>
+                  <div class="res-sub" id="pipe-insul-len">20.0 пог. м</div>
+                </div>
+                <div class="res-card">
+                  <div class="res-label">Скорость потока</div>
+                  <div class="res-value amber" id="pipe-vel">—</div>
+                  <div class="res-sub" id="pipe-vel-hint">норма 0.4–1.5 м/с</div>
+                </div>
+              </div>
+              <div class="res-note" id="pipe-note-box">
+                Для медных трасс VRF / сплит-систем расход воды можно оставить 0 — получите точную длину и площадь теплоизоляции.
+              </div>
+              <button class="btn btn-emerald btn-block" type="button" id="pipe-add">
+                + Добавить в спецификацию
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: Подбор сечения -->
+        <div class="calc-pane" id="pane-sizing" role="tabpanel">
+          <div class="form-grid-3" style="max-width: 760px;">
+            <div class="eng-field">
+              <label for="sz-flow">Расход воздуха, м³/ч</label>
+              <input id="sz-flow" type="number" min="10" step="50" value="1200">
+            </div>
+            <div class="eng-field">
+              <label for="sz-vel">Желаемая скорость, м/с</label>
+              <input id="sz-vel" type="number" min="0.5" max="20" step="0.5" value="5">
+            </div>
+            <div class="eng-field">
+              <label>Быстрый выбор скорости</label>
+              <div class="inline-action-row" style="padding-top: 2px;">
+                <button class="shape-pill" type="button" data-vel="3">3 м/с (тихо)</button>
+                <button class="shape-pill active" type="button" data-vel="5">5 м/с</button>
+                <button class="shape-pill" type="button" data-vel="7">7 м/с</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-summary" style="margin-top: 16px; max-width: 760px;">
+            <div class="sum-box">
+              <div class="k">Требуемое сечение F</div>
+              <div class="v" id="sz-req-area">0.000 м²</div>
+            </div>
+            <div class="sum-box">
+              <div class="k">Круглый стандарт Ø</div>
+              <div class="v" id="sz-round-rec">Ø 315 мм</div>
+            </div>
+            <div class="sum-box">
+              <div class="k">Фактическая скорость (кругл.)</div>
+              <div class="v" id="sz-round-vel">0.0 м/с</div>
+            </div>
+            <div class="sum-box" style="display: flex; align-items: center;">
+              <button class="btn btn-primary btn-sm btn-block" type="button" id="sz-send-round">
+                → В расчёт площади
+              </button>
+            </div>
+          </div>
+
+          <div class="sizing-table-wrap">
+            <table class="sizing-table">
+              <thead>
+                <tr>
+                  <th>Прямоугольное сечение A×B</th>
+                  <th>Площадь, м²</th>
+                  <th>Факт. скорость, м/с</th>
+                  <th>Эквив. диаметр Ø</th>
+                  <th>Толщина стали (СП 60)</th>
+                  <th>Оценка шума</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="sz-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Спецификация объекта -->
+      <section class="spec-section" id="spec-section">
+        <div class="print-only-title">
+          <h1>Спецификация воздуховодов, изоляции и труб — TechnoPort</h1>
+          <p id="print-date">Дата формирования: —</p>
+        </div>
+
+        <div class="spec-head">
+          <h2>Спецификация объекта <span style="color: var(--muted); font-weight: 500; font-size: 14px;" id="spec-count">(0 поз.)</span> <span id="gate-status-badge" class="gate-badge" title="Нажмите, чтобы изменить контакт"></span></h2>
+          <div class="spec-actions">
+            <button class="btn btn-primary btn-sm" type="button" id="spec-kp">📄 Сформировать КП (A4 PDF)</button>
+            <button class="btn btn-emerald btn-sm" type="button" id="spec-csv">📥 Скачать Excel (CSV)</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="spec-print">🖨 Печать / PDF</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="spec-copy">📋 Копировать</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="spec-clear">🗑 Очистить</button>
+          </div>
+        </div>
+
+        <div class="spec-summary" id="spec-summary">
+          <div class="sum-box"><div class="k">Воздуховоды (чист. / с зап.)</div><div class="v" id="sum-duct">0.00 / 0.00 м²</div></div>
+          <div class="sum-box"><div class="k">Масса оцинковки / листы</div><div class="v" id="sum-metal">0.0 кг · 0.00 л.</div></div>
+          <div class="sum-box"><div class="k">Теплоизоляция</div><div class="v" id="sum-insul">0.00 м²</div></div>
+          <div class="sum-box"><div class="k">Огнезащита / клей</div><div class="v" id="sum-fire">0.00 м² · 0.0 кг</div></div>
+          <div class="sum-box"><div class="k">Трубы (длина / объём)</div><div class="v" id="sum-pipe">0.0 м · 0.0 л</div></div>
+          <div class="sum-box"><div class="k">Сумма (если указаны цены)</div><div class="v" id="sum-cost">—</div></div>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Раздел</th>
+                <th>Позиция и размеры</th>
+                <th>Кол-во</th>
+                <th>Площадь, м²</th>
+                <th>Масса / Объём</th>
+                <th>Детали</th>
+                <th>Сумма, ₽</th>
+                <th class="col-del"></th>
+              </tr>
+            </thead>
+            <tbody id="spec-tbody">
+              <tr>
+                <td colspan="9" class="spec-empty">Пока пусто. Выберите изделие выше и нажмите «+ Добавить в спецификацию».</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Mягкая воронка -->
+      <section class="eng-cta">
+        <div>
+          <h3>Нужно готовое КП с оборудованием или такой же калькулятор под ваш сайт?</h3>
+          <p>Бот @TechnoPort2575bot соберёт A4 PDF-КП с реальными ценами за 30 секунд. А инженерный калькулятор под вашу фирму сделаем под ключ.</p>
+        </div>
+        <div class="eng-cta-actions">
+          <a class="btn btn-emerald btn-sm" href="https://t.me/TechnoPort2575bot" target="_blank" rel="noopener">🤖 Открыть @TechnoPort2575bot</a>
+          <a class="btn btn-outline-light btn-sm" href="index.html#contact">💬 Заказать программу / КП</a>
+        </div>
+      </section>
+
+      <!-- Компактный справочник формул и FAQ (полезно для инженеров и SEO) -->
+      <section class="seo-faq" id="faq">
+        <h2>Справочник формул и частые вопросы (СП 60.13330)</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Как рассчитать площадь прямоугольного и круглого воздуховода?</summary>
+            <p>Для прямого прямоугольного участка: <code>S = 2 × (A + B) × L</code> (размеры в метрах). Для круглого: <code>S = π × D × L</code>. Для отводов, переходов, тройников, врезок, уток и заглушек учитывается геометрическая развёртка и запас на фальцы/отходы (по умолчанию +10%).</p>
+          </details>
+          <details>
+            <summary>Какая толщина оцинкованной стали принимается по СП 60.13330?</summary>
+            <p>Прямоугольные (общеобменная вентиляция): до 250 мм — 0.5 мм, 300–1000 мм — 0.7 мм, 1250–2000 мм — 0.9 мм, свыше 2000 мм — 1.2 мм. Круглые: до 200 мм — 0.5 мм, 250–450 мм — 0.6 мм, 500–800 мм — 0.7 мм, 900–1250 мм — 1.0 мм. Масса металла считается по плотности 7.85 кг/м²·мм.</p>
+          </details>
+          <details>
+            <summary>Как учитывается толщина теплоизоляции (K-Flex, Пенофол, ламельный мат)?</summary>
+            <p>Расход материала считается по наружному контуру: для прямоугольного сечения <code>S = 2 × (A + B + 4·δ) × L</code>, для круглого <code>S = π × (D + 2·δ) × L</code>, где <code>δ</code> — толщина изоляции. Во вкладке «Теплоизоляция» можно в один клик подтянуть суммарную площадь воздуховодов из спецификации.</p>
+          </details>
+          <details>
+            <summary>Как подобрать огнезащиту воздуховодов EI 30 / EI 60 / EI 120 / EI 180?</summary>
+            <p>Вкладка «Огнезащита» считает ориентировочный расход базальтового мата (МБОР / Огневент / ET-Vent) с клеем, конструктивных плит (Conlit / Wired Mat) на приварных шпильках или огнезащитной мастики. Для сдачи ПТО/МЧС обязательно сверяйте толщины и расход с технологическим регламентом (ТР) выбранной марки.</p>
+          </details>
+          <details>
+            <summary>Как определить объём воды в трубах и скорость потока?</summary>
+            <p>Объём в литрах: <code>V = (π × Dвн² / 4) × L × 1000</code>. Скорость теплоносителя при расходе <code>G</code> (м³/ч): <code>v = (G / 3600) / (π × Dвн² / 4)</code>. Для систем отопления и холодоснабжения обычно ориентируются на скорость 0.4–1.5 м/с.</p>
+          </details>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span>© 2026 TechnoPort — ИП Аверьянов Юрий Владимирович (ИНН 230216748594)</span>
+      <span><a href="index.html">Главная</a> · <a href="normatives.html">Нормативы СП</a> · <a href="article-ovik-errors.html">Статья: 5 ошибок ОВиК</a> · <a href="offerta.html">Оферта и ПДн</a> · <a href="https://t.me/ZOV00752" target="_blank" rel="noopener">@ZOV00752</a></span>
+    </div>
+  </footer>
+
+  <!-- Модальное окно формирования КП (A4 PDF) -->
+  <div class="kp-modal-backdrop" id="kp-modal-backdrop" aria-hidden="true">
+    <div class="kp-modal" role="dialog" aria-modal="true" aria-labelledby="kp-modal-title">
+      <div class="kp-modal-head">
+        <h3 id="kp-modal-title">📄 Сформировать КП (A4 PDF) по спецификации</h3>
+        <button class="kp-modal-close" type="button" id="kp-modal-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="kp-modal-body">
+        <div>
+          <div class="kp-group-title">Отправитель (шапка КП)</div>
+          <div class="form-grid">
+            <div class="eng-field">
+              <label for="kp-sender-name">Название фирмы / ИП</label>
+              <input id="kp-sender-name" type="text" value="TechnoPort — климатические системы">
+            </div>
+            <div class="eng-field">
+              <label for="kp-sender-inn">ИНН (необяз.)</label>
+              <input id="kp-sender-inn" type="text" value="230216748594">
+            </div>
+            <div class="eng-field">
+              <label for="kp-sender-phone">Телефон</label>
+              <input id="kp-sender-phone" type="text" value="+7 (952) 873-91-80">
+            </div>
+            <div class="eng-field">
+              <label for="kp-sender-email">Email</label>
+              <input id="kp-sender-email" type="text" value="ventstil@bk.ru">
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kp-group-title">Заказчик и объект</div>
+          <div class="form-grid">
+            <div class="eng-field">
+              <label for="kp-client-name">Заказчик / объект</label>
+              <input id="kp-client-name" type="text" placeholder="ООО «Пример» — Офис 2 этаж">
+            </div>
+            <div class="eng-field">
+              <label for="kp-client-contact">Контакт заказчика (необяз.)</label>
+              <input id="kp-client-contact" type="text" placeholder="Иван, +7 (900) 000-00-00">
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="kp-group-title">Цены, наценка / скидка и НДС</div>
+          <div class="form-grid">
+            <div class="eng-field">
+              <label for="kp-markup">Наценка / скидка в КП, %</label>
+              <input id="kp-markup" type="number" min="-50" max="200" step="1" value="0">
+              <small>Например: 15 (наценка) или -10 (скидка)</small>
+            </div>
+            <div class="eng-field">
+              <label for="kp-vat">Налоговый режим</label>
+              <select id="kp-vat">
+                <option value="none">Без НДС (УСН)</option>
+                <option value="20">В т.ч. НДС 20%</option>
+                <option value="5">В т.ч. НДС 5% (УСН)</option>
+                <option value="7">В т.ч. НДС 7% (УСН)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid" style="margin-top: 10px;">
+            <div class="eng-field">
+              <label for="kp-rate-duct">База: воздуховоды, ₽/м²</label>
+              <input id="kp-rate-duct" type="number" min="0" step="50" value="1250">
+            </div>
+            <div class="eng-field">
+              <label for="kp-rate-insul">База: теплоизоляция, ₽/м²</label>
+              <input id="kp-rate-insul" type="number" min="0" step="50" value="650">
+            </div>
+            <div class="eng-field">
+              <label for="kp-rate-fire">База: огнезащита, ₽/м²</label>
+              <input id="kp-rate-fire" type="number" min="0" step="50" value="1450">
+            </div>
+            <div class="eng-field">
+              <label for="kp-rate-pipe">База: трубы, ₽/м</label>
+              <input id="kp-rate-pipe" type="number" min="0" step="50" value="950">
+            </div>
+          </div>
+          <small style="display:block; margin-top:5px; color:#64748b; font-size:11.5px;">
+            Базовые ставки применяются только к позициям, у которых в калькуляторе не указана своя цена. Поставьте 0, чтобы выводить «по запросу».
+          </small>
+        </div>
+
+        <div>
+          <div class="kp-group-title">Условия поставки</div>
+          <div class="form-grid-3">
+            <div class="eng-field">
+              <label for="kp-term-delivery">Срок поставки</label>
+              <input id="kp-term-delivery" type="text" value="5–10 рабочих дней">
+            </div>
+            <div class="eng-field">
+              <label for="kp-term-payment">Оплата</label>
+              <input id="kp-term-payment" type="text" value="Аванс 50%, доплата 50% по готовности">
+            </div>
+            <div class="eng-field">
+              <label for="kp-term-valid">Срок действия</label>
+              <input id="kp-term-valid" type="text" value="14 календарных дней">
+            </div>
+          </div>
+        </div>
+
+        <div class="kp-preview-bar" id="kp-preview-bar">
+          <span id="kp-preview-meta">Позиций: 0 · Без НДС (УСН)</span>
+          <strong id="kp-preview-total">0 ₽</strong>
+        </div>
+      </div>
+      <div class="kp-modal-foot">
+        <button class="btn btn-ghost btn-sm" type="button" id="kp-modal-cancel">Закрыть</button>
+        <button class="btn btn-emerald btn-sm" type="button" id="kp-copy-text">📲 Скопировать КП текстом</button>
+        <button class="btn btn-primary btn-sm" type="button" id="kp-open-print">🖨 Открыть КП A4 (Печать / PDF)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="auth.js?v=15"></script>
+  <script src="calculators.js?v=6"></script>
+</body>
+</html>

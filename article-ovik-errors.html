@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5 ошибок при расчёте воздуховодов, изоляции и огнезащиты (СП 60.13330) — интервью с командой TechnoPort</title>
+  <meta name="description" content="Разбираем 5 дорогих ошибок при расчёте воздуховодов, теплоизоляции (4·δ и 2·δ), огнезащиты EI 30–180 и труб по СП 60.13330 — и бесплатный онлайн-калькулятор с выгрузкой в Excel и КП A4 PDF.">
+  <meta name="keywords" content="ошибки расчёта воздуховодов, толщина стали СП 60.13330, формула теплоизоляции воздуховодов, огнезащита воздуховодов EI, калькулятор ОВиК, TechnoPort">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://technoport-pro.ru/article-ovik-errors.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="TechnoPort">
+  <meta property="og:title" content="5 ошибок при расчёте воздуховодов, теплоизоляции и огнезащиты — TechnoPort">
+  <meta property="og:description" content="Интервью с командой TechnoPort: почему сметчики и монтажники ОВиК теряют десятки тысяч рублей и как автоматизировать расчёт бесплатно по СП 60.13330.">
+  <meta property="og:url" content="https://technoport-pro.ru/article-ovik-errors.html">
+  <meta property="og:image" content="https://technoport-pro.ru/img/01c_rooftop_chiller_moscow.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="5 ошибок при расчёте воздуховодов, теплоизоляции и огнезащиты — TechnoPort">
+  <meta name="twitter:description" content="Практический разбор формул СП 60.13330 и бесплатный онлайн-калькулятор ОВиК.">
+  <meta name="twitter:image" content="https://technoport-pro.ru/img/01c_rooftop_chiller_moscow.jpg">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "5 ошибок при расчёте воздуховодов, теплоизоляции и огнезащиты — и бесплатный калькулятор по СП 60.13330",
+      "description": "Интервью с командой TechnoPort о типовых ошибках при расчёте оцинковки, теплоизоляции, огнезащиты EI 30–180 и труб ОВиК.",
+      "image": "https://technoport-pro.ru/img/01c_rooftop_chiller_moscow.jpg",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "ru-RU",
+      "author": {
+        "@type": "Organization",
+        "name": "Команда TechnoPort"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "TechnoPort — климатические системы",
+        "url": "https://technoport-pro.ru/"
+      },
+      "mainEntityOfPage": "https://technoport-pro.ru/article-ovik-errors.html"
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=15">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115817422', 'ym');
+
+    ym(115817422, 'init', {ssr:true, webvisor:true, clickmap:true, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115817422" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">TP</span>
+        <span>TechnoPort</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">О нас <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="index.html#about-history">История создания</a>
+            <a href="index.html#about-achievements">Наши достижения</a>
+            <a href="index.html#about-team">Наша команда</a>
+            <a href="article-ovik-errors.html">Статья в СМИ</a>
+            <div class="nav-sep"></div>
+            <a href="index.html#contact">Наши контакты</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">Инженерные программы <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="index.html#products">🤖 Telegram-бот КП ОВиК</a>
+            <a href="calculators.html">📐 Калькулятор воздуховодов м²</a>
+            <a href="reestr-vk.html">🗂 Реестр ВК / ИД онлайн</a>
+            <div class="nav-sep"></div>
+            <a href="conditioning.html">❄️ Подбор кондиционирования (РРЦ)</a>
+            <a href="ventilation.html">💨 Подбор вентиляции и ПВУ (РРЦ)</a>
+            <a href="index.html#products">📄 Редактор документации ОВиК / ПТО</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">Монтаж <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="montazh.html?dir=ventilation#order">💨 Монтаж вентиляции и ПВУ</a>
+            <a href="montazh.html?dir=conditioning#order">❄️ Монтаж кондиционирования</a>
+            <a href="montazh.html?dir=heating#order">🔥 Монтаж отопления</a>
+            <div class="nav-sep"></div>
+            <a href="montazh.html">📋 Поставка и монтаж под ключ (опросник)</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">Нормативы <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="normatives.html#norm-vent">💨 Вентиляция (СП 60 / СП 7)</a>
+            <a href="normatives.html#norm-ac">❄️ Кондиционирование (ГОСТ 30494)</a>
+            <a href="normatives.html#norm-heat">🔥 Отопление (СП 60 / СП 50)</a>
+            <a href="normatives.html#norm-build">🏗 Общестрой — сжато (СП 48 / 71 / 73)</a>
+            <div class="nav-sep"></div>
+            <a href="normatives.html#docs">📚 Полный список СП / ГОСТ</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-trigger" type="button" aria-expanded="false">ПТО и ОВиК <span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-menu">
+            <a href="index.html#pto">Услуги ПТО, проект и комплектация</a>
+            <a href="conditioning.html">Кондиционирование под ключ</a>
+            <a href="ventilation.html">Вентиляция и ПВУ под ключ</a>
+          </div>
+        </div>
+        <a href="index.html#investor">Инвестор</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-contact-btn" href="index.html#contact">Контакты</a>
+        <button class="account-btn" type="button" id="tp-account-btn" title="Быстрый вход или регистрация без пароля">👤 Войти / Регистрация</button>
+        <a class="btn btn-primary btn-sm" href="https://t.me/TechnoPort2575bot" target="_blank" rel="noopener">
+          🤖 Бот КП
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <article class="article-card">
+      <div class="article-meta">
+        <span class="badge badge-custom">Интервью</span>
+        <span>Команда TechnoPort</span>
+        <span>· ОВиК / ПТО / IT</span>
+        <span>· 5 мин чтения</span>
+      </div>
+
+      <h1>5 ошибок при расчёте воздуховодов, теплоизоляции и огнезащиты — и бесплатный калькулятор по СП 60.13330</h1>
+
+      <p class="article-lead">
+        В вентиляции и кондиционировании сроки чаще всего тормозит не сам монтаж, а рутина до него: разрозненные Excel-таблицы, споры о толщине стали по СП 60.13330, пересчёт теплоизоляции и огнезащиты EI, а потом — ожидание КП по 2–3 дня. Мы поговорили с <strong>командой TechnoPort</strong> (опытные инженеры ОВиК, проектировщики ПТО, IT-разработчики и дизайнеры), которая открыла бесплатный онлайн-калькулятор, справочник нормативов и Telegram-бота для расчёта КП.
+      </p>
+
+      <figure class="article-figure">
+        <img src="img/01_object_ducts_cover.jpg" alt="Инженер TechnoPort на объекте монтажа вентиляции под оцинкованными воздуховодами" loading="eager">
+        <figcaption>На объекте монтажа вентиляции: даже небольшая ошибка в толщине металла или запасе на изоляцию быстро превращается в лишние закупки и задержку сроков.</figcaption>
+      </figure>
+
+      <h2>— Зачем инженеры ОВиК вообще объединились с IT-разработчиками и дизайнерами?</h2>
+      <p>
+        <strong>Команда TechnoPort:</strong> Потому что каждый на стройке и в офисе видел одну и ту же картину. Приходит запрос: «Офис 180 м²» или «кафе 120 м²», нужно быстро посчитать воздуховоды, изоляцию, огнезащиту и дать внятное КП сегодня. А в итоге инженер тратит полдня на формулы, сметчик сверяет три разные таблицы, дизайнер рисует шапку в Word — и только к вечеру появляется файл.
+      </p>
+      <p>
+        Мы соединили инженерную практику и современную разработку. Инженеры ОВиК и специалисты ПТО отвечают за физику, формулы и нормы СП, а IT-программисты и дизайнеры упаковывают это в быстрые инструменты — веб-калькуляторы, Telegram-боты и программы под ключ, которыми удобно пользоваться прямо со смартфона на объекте.
+      </p>
+
+      <figure class="article-figure">
+        <img src="img/02_engineering_office_team.jpg" alt="Команда инженеров ОВиК, ПТО и IT-разработчиков TechnoPort за чертежами и 3D-схемами вентиляции" loading="lazy">
+        <figcaption>Совместная работа инженеров ОВиК и IT-разработчиков TechnoPort: каждое число в калькуляторе проверяется по реальным проектам и нормам СП.</figcaption>
+      </figure>
+
+      <h2>— Какие 5 ошибок чаще всего встречаются в расчётах — и сколько они реально стоят?</h2>
+
+      <h3>Ошибка 1. Считать всю оцинковку по 0.5 мм</h3>
+      <p>Классика спешки: взяли общую площадь, умножили на вес листа 0.5 мм — и промахнулись. По <strong>СП 60.13330</strong> для общеобменной вентиляции действуют отдельные ступени толщины стали:</p>
+
+      <div class="article-table-wrap">
+        <table class="article-table">
+          <thead>
+            <tr>
+              <th>Тип сечения</th>
+              <th>Размер / диаметр, мм</th>
+              <th>Толщина стали, мм</th>
+              <th>Масса 1 м², кг</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Прямоугольный</td><td>до 250</td><td><strong>0.5</strong></td><td>3.93</td></tr>
+            <tr><td>Прямоугольный</td><td>300 – 1000</td><td><strong>0.7</strong></td><td>5.50</td></tr>
+            <tr><td>Прямоугольный</td><td>1250 – 2000</td><td><strong>0.9</strong></td><td>7.07</td></tr>
+            <tr><td>Прямоугольный</td><td>свыше 2000</td><td><strong>1.2</strong></td><td>9.42</td></tr>
+            <tr><td>Круглый</td><td>до 200</td><td><strong>0.5</strong></td><td>3.93</td></tr>
+            <tr><td>Круглый</td><td>250 – 450</td><td><strong>0.6</strong></td><td>4.71</td></tr>
+            <tr><td>Круглый</td><td>500 – 800</td><td><strong>0.7</strong></td><td>5.50</td></tr>
+            <tr><td>Круглый</td><td>900 – 1250</td><td><strong>1.0</strong></td><td>7.85</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>На объекте в 250–300 м² эта одна ошибка легко съедает десятки тысяч рублей на металле, доставке и крепеже.</p>
+
+      <h3>Ошибка 2. Забывать прирост периметра на теплоизоляции (4·δ и 2·δ)</h3>
+      <p>Когда на воздуховод наматывают каучук K-Flex, Пенофол или базальтовый мат толщиной <code>δ</code>, площадь материала <strong>не равна</strong> площади металла. Правильная формула по наружному слою:</p>
+      <ul>
+        <li>прямоугольный: <code>S = 2 × (A + B + 4·δ) × L</code>;</li>
+        <li>круглый: <code>S = π × (D + 2·δ) × L</code>.</li>
+      </ul>
+      <p>При толщине изоляции 30–50 мм разница достигает <strong>12–20%</strong>. Именно столько потом приходится срочно докупать, когда бригада уже стоит на лесах.</p>
+
+      <h3>Ошибка 3. Прикидывать фасонные части и замки «на глаз»</h3>
+      <p>Прямой участок все считают легко (<code>2×(A+B)×L</code>). А отводы, переходы <code>□→○</code>, тройники, врезки, утки и заглушки либо округляют примерно, либо забывают про технологический запас <code>10–15%</code> на фальцы, отбортовки и подрезку.</p>
+
+      <h3>Ошибка 4. Считать огнезащиту (EI 30–180) только «в квадратных метрах»</h3>
+      <p>В смете на огнезащиту всегда есть сопутствующая часть: огнезащитный клей или мастика (в вёдрах по 20 кг), алюминиевый скотч по 50 м, а для конструктивных плит и прошивных матов (вроде Conlit / Wired Mat) — приварные шпильки. Фактический расход и толщину обязательно сверяйте по сертификату и технологическому регламенту (ТР) конкретной марки.</p>
+
+      <h3>Ошибка 5. Игнорировать скорость потока воздуха в воздуховодах</h3>
+      <p>Если заузить сечение ради экономии металла или высоты потолка, скорость воздуха (<code>v = L / (3600 × F)</code>) выходит за допустимые пределы: в офисах и залах для магистралей ориентируются на <code>4–6 м/с</code>, для ответвлений — <code>2.5–4 м/с</code>, на решётках — <code>1.5–2.5 м/с</code>. Превышение даёт аэродинамический шум, резкий рост потерь давления (<code>ΔP ~ v²</code>) и недобор воздуха на дальних ветках.</p>
+
+      <figure class="article-figure">
+        <img src="img/03_fire_insulation_pipes.jpg" alt="Воздуховоды в базальтовой огнезащите с открытым фланцевым стыком (шинорейкой)" loading="lazy">
+        <figcaption>Наглядный пример, <strong>как делать неправильно</strong>: фланцевый стык воздуховодов (шинорейка) оставлен открытым. В системах EI 30–180 фланцы и стыки обязательно закрывают огнезащитным материалом по техрегламенту производителя (внахлёст, с крепежом и проклейкой алюминиевым скотчем) — иначе открытый металл работает как тепловой мостик при пожаре и узел не пройдёт приёмку.</figcaption>
+      </figure>
+
+      <figure class="article-figure">
+        <img src="img/01b_ventkamera_ahu.jpg" alt="Инженер TechnoPort в венткамере возле большой модульной приточно-вытяжной установки ПВУ" loading="lazy">
+        <figcaption>Обвязка крупной приточно-вытяжной установки в венткамере: гибкие вставки, еврофланцы и узел теплообменника — всё должно точно сходиться с проектом.</figcaption>
+      </figure>
+
+      <h2>— Чем ваш калькулятор отличается от старых сервисов?</h2>
+      <p>
+        <strong>Команда TechnoPort:</strong> Мы сделали <strong>одно компактное окно с 6 аккуратными вкладками</strong> (на смартфоне они сразу видны сеткой 2×3 без скрытой прокрутки):
+      </p>
+      <ol>
+        <li><strong>Прямоугольный</strong> — прямой участок, отвод, переходы, тройник, врезка, утка, заглушка (автотолщина по СП 60.13330, масса, листы 1250×2500, шинорейка);</li>
+        <li><strong>Круглый</strong> — прямой участок, отвод, переход, тройник, врезка, заглушка, ниппель/муфта, зонт;</li>
+        <li><strong>Теплоизоляция</strong> — K-Flex, Пенофол/ППЭ, ламельный мат, минвата + кнопка «Подтянуть площадь воздуховодов из спецификации», рулоны, скотч и клей;</li>
+        <li><strong>Огнезащита</strong> — пределы <strong>EI 30 / 45 / 60 / 90 / 120 / 150 / 180</strong> (базальтовый мат + клей, плита + шпильки, мастика);</li>
+        <li><strong>Трубы</strong> — сталь ВГП/ЭСП, медь, ППР, PEX (площадь, литры, изоляция, скорость потока);</li>
+        <li><strong>Подбор сечения</strong> — по расходу (м³/ч) и скорости (3 / 5 / 7 м/с) с переносом размера сразу в расчёт.</li>
+      </ol>
+      <p>Всё собирается в единую <strong>«Спецификацию объекта»</strong> с выгрузкой в <strong>Excel (CSV)</strong> и встроенным генератором <strong>КП A4 PDF</strong>.</p>
+
+      <div class="article-screens">
+        <figure>
+          <img src="img/screen_calculator.png" alt="Скриншот онлайн-калькулятора воздуховодов TechnoPort" loading="lazy">
+          <figcaption>Онлайн-калькулятор площадей, изоляции, огнезащиты и труб</figcaption>
+        </figure>
+        <figure>
+          <img src="img/screen_normatives.png" alt="Скриншот справочника нормативов СП 60.13330 и СП 7.13130 TechnoPort" loading="lazy">
+          <figcaption>Справочник нормативов СП 60.13330 / СП 7.13130 с поиском</figcaption>
+        </figure>
+      </div>
+
+      <div class="article-callout">
+        <strong>Попробуйте прямо сейчас — расчёт и таблицы бесплатны без регистрации</strong>
+        <div class="article-callout-actions">
+          <a class="btn btn-primary btn-sm" href="calculators.html">🧮 Открыть калькулятор м²</a>
+          <a class="btn btn-outline btn-sm" href="normatives.html">📘 Нормативы СП 60 / СП 7</a>
+        </div>
+      </div>
+
+      <h2>— Как устроена регистрация?</h2>
+      <p>
+        <strong>Команда TechnoPort:</strong> Весь расчёт, подбор сечений, спецификация и таблицы нормативов работают <strong>полностью свободно и без регистрации</strong>. Только на последнем шаге — при скачивании Excel (CSV) или КП A4 PDF — появляется лёгкое окно из 2 полей (имя/компания + Email или Telegram), без пароля и подтверждения почты.
+      </p>
+
+      <h2>— Что делать, когда заказчик просит полную вентиляцию или кондиционирование «за 15 минут»?</h2>
+      <p>
+        <strong>Команда TechnoPort:</strong> Для этого работает наш Telegram-бот <strong><code>@TechnoPort2575bot</code></strong>. За 10 коротких шагов с телефона он подбирает реальное оборудование по 9 брендам (Ровен, Shuft, Royal Clima, Breezart, Turkov, Ballu, Midea, Hisense, Haier), позволяет отдельно задать <strong>дилерскую скидку и свою наценку</strong> (закупка и чистая маржа видны только дилеру!) и выдаёт готовый <strong>A4 PDF-КП</strong>, Excel-спецификацию и <strong>PDF-счёт на аванс 50% / 70% / 100%</strong>.
+      </p>
+      <p>
+        Первые <strong>3 расчёта КП — бесплатно</strong>, далее подписка <strong>1 990 ₽/мес</strong> (Мир, СБП, SberPay, чек 54-ФЗ или счёт для ООО/ИП).
+      </p>
+
+      <figure class="article-figure">
+        <img src="img/01c_rooftop_chiller_moscow.jpg" alt="Инженер TechnoPort на кровле высотного бизнес-центра возле чиллера на фоне панорамы Москва-Сити" loading="lazy">
+        <figcaption>На кровле коммерческого объекта: когда за спиной крупные установки и жёсткие сроки сдачи, скорость и точность предварительных расчётов решают всё.</figcaption>
+      </figure>
+
+      <h2>— Какие планы дальше?</h2>
+      <p><strong>Команда TechnoPort:</strong> Мы развиваем два направления:</p>
+      <ol>
+        <li><strong>Прикладные продукты для инженеров.</strong> Следующий в очереди — <strong>Редактор документации ОВиК и бланков ИД / ПТО</strong>: удобное рабочее пространство для оформления шаблонов, реестров ИД и ведомостей по фактическим замерам исполнителя (с загрузкой изображения/логотипа компании и экспортом в PDF/Excel).</li>
+        <li><strong>Разработка под ключ для бизнеса</strong> — сайты с живыми калькуляторами, Telegram-боты продаж и КП под любую нишу (окна, потолки, ремонт, кровля, производство), автоматизация смет, а также удалённое проектирование ОВиК и услуги ПТО официально по договору (ИП, УСН 6%, без НДС).</li>
+      </ol>
+
+      <div class="article-callout">
+        <strong>Нужен быстрый расчёт КП, сайт с калькулятором или проект ОВиК / ПТО?</strong>
+        <div class="article-callout-actions">
+          <a class="btn btn-emerald btn-sm" href="https://t.me/TechnoPort2575bot" target="_blank" rel="noopener">🤖 Запустить @TechnoPort2575bot (3 КП бесплатно)</a>
+          <a class="btn btn-primary btn-sm" href="index.html#contact">💬 Обсудить проект под ключ</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <span>© 2026 TechnoPort — ИП Аверьянов Юрий Владимирович (ИНН 230216748594)</span>
+      <span><a href="index.html">Главная</a> · <a href="calculators.html">Калькулятор м²</a> · <a href="normatives.html">Нормативы СП</a> · <a href="offerta.html">Оферта и ПДн</a> · <a href="https://t.me/ZOV00752" target="_blank" rel="noopener">@ZOV00752</a></span>
+    </div>
+  </footer>
+
+  <script src="auth.js?v=15"></script>
+  <script>
+    document.querySelectorAll('a[href*="TechnoPort2575bot"]').forEach(function (a) {
+      a.addEventListener("click", function () {
+        if (typeof window.ym === "function") {
+          window.ym(115817422, "reachGoal", "click_bot", { source: "article" });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
